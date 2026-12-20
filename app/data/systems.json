@@ -1,0 +1,3614 @@
+{
+ "3do": {
+  "hardware": "console",
+  "libretro": {
+   "dats": [
+    "metadat/redump/The 3DO Company - 3DO.dat"
+   ],
+   "thumbs": "The 3DO Company - 3DO"
+  },
+  "manufacturer": "Panasonic - Sanyo - Goldstar",
+  "name": "3DO Interactive Multiplayer",
+  "platforms": [
+   "3do"
+  ],
+  "ss_id": 29,
+  "year": 1993
+ },
+ "3ds": {
+  "hardware": "portable",
+  "libretro": {
+   "dats": [
+    "metadat/no-intro/Nintendo - Nintendo 3DS.dat"
+   ],
+   "meta": "Nintendo - Nintendo 3DS",
+   "thumbs": "Nintendo - Nintendo 3DS"
+  },
+  "manufacturer": "Nintendo",
+  "name": "3DS",
+  "platforms": [
+   "3ds"
+  ],
+  "ss_id": 17,
+  "year": 2011
+ },
+ "abuse": {
+  "hardware": "port",
+  "manufacturer": "Ports",
+  "name": "Abuse",
+  "platforms": [
+   "pc"
+  ],
+  "ss_id": 135,
+  "year": 1996
+ },
+ "adam": {
+  "hardware": "computer",
+  "manufacturer": "Coleco",
+  "name": "ADAM",
+  "platforms": [
+   "adam"
+  ],
+  "ss_id": 89,
+  "year": 1983
+ },
+ "advision": {
+  "hardware": "console",
+  "libretro": {
+   "dats": [
+    "metadat/no-intro/Entex - Adventure Vision.dat"
+   ],
+   "thumbs": "Entex - Adventure Vision"
+  },
+  "manufacturer": "Entex",
+  "name": "Adventure Vision",
+  "platforms": [
+   "advision"
+  ],
+  "ss_id": 78,
+  "year": 1982
+ },
+ "amiga1200": {
+  "hardware": "computer",
+  "libretro": {
+   "dats": [
+    "dat/Commodore - Amiga.dat"
+   ],
+   "thumbs": "Commodore - Amiga"
+  },
+  "manufacturer": "Commodore",
+  "name": "Amiga AGA",
+  "platforms": [
+   "amiga"
+  ],
+  "ss_id": 64,
+  "year": 1992
+ },
+ "amiga500": {
+  "hardware": "computer",
+  "libretro": {
+   "dats": [
+    "dat/Commodore - Amiga.dat"
+   ],
+   "thumbs": "Commodore - Amiga"
+  },
+  "manufacturer": "Commodore",
+  "name": "Amiga OCS/ECS",
+  "platforms": [
+   "amiga"
+  ],
+  "ss_id": 64,
+  "year": 1987
+ },
+ "amigacd32": {
+  "hardware": "console",
+  "libretro": {
+   "dats": [
+    "metadat/redump/Commodore - CD32.dat"
+   ],
+   "thumbs": "Commodore - CD32"
+  },
+  "manufacturer": "Commodore",
+  "name": "Amiga CD32",
+  "platforms": [
+   "amigacd32"
+  ],
+  "ss_id": 130,
+  "year": 1994
+ },
+ "amigacdtv": {
+  "hardware": "console",
+  "libretro": {
+   "dats": [
+    "metadat/redump/Commodore - CDTV.dat"
+   ],
+   "thumbs": "Commodore - CDTV"
+  },
+  "manufacturer": "Commodore",
+  "name": "Amiga CDTV",
+  "platforms": [
+   "amigacdtv"
+  ],
+  "ss_id": 129,
+  "year": 1991
+ },
+ "amstradcpc": {
+  "hardware": "computer",
+  "libretro": {
+   "dats": [
+    "dat/Amstrad - CPC.dat"
+   ],
+   "thumbs": "Amstrad - CPC"
+  },
+  "manufacturer": "Amstrad",
+  "name": "Amstrad CPC",
+  "platforms": [
+   "amstradcpc"
+  ],
+  "ss_id": 65,
+  "year": 1984
+ },
+ "apfm1000": {
+  "hardware": "console",
+  "manufacturer": "APF Electronics",
+  "name": "M-1000",
+  "platforms": [
+   "apfm1000"
+  ],
+  "ss_id": null,
+  "year": 1978
+ },
+ "apple2": {
+  "hardware": "computer",
+  "manufacturer": "Apple",
+  "name": "Apple II",
+  "platforms": [
+   "apple2"
+  ],
+  "ss_id": 86,
+  "year": 1977
+ },
+ "apple2gs": {
+  "hardware": "computer",
+  "manufacturer": "Apple",
+  "name": "Apple IIGS",
+  "platforms": [
+   "apple2gs"
+  ],
+  "ss_id": 217,
+  "year": 1986
+ },
+ "arcadia": {
+  "hardware": "console",
+  "libretro": {
+   "dats": [
+    "metadat/no-intro/Emerson - Arcadia 2001.dat"
+   ],
+   "meta": "Emerson - Arcadia 2001",
+   "thumbs": "Emerson - Arcadia 2001"
+  },
+  "manufacturer": "Emerson",
+  "name": "Arcadia 2001",
+  "platforms": [
+   "arcadia"
+  ],
+  "ss_id": 94,
+  "year": 1982
+ },
+ "archimedes": {
+  "hardware": "computer",
+  "manufacturer": "Acorn Computers",
+  "name": "Archimedes",
+  "platforms": [
+   "archimedes"
+  ],
+  "ss_id": 84,
+  "year": 1987
+ },
+ "arduboy": {
+  "hardware": "portable",
+  "libretro": {
+   "dats": [
+    "metadat/no-intro/Arduboy Inc - Arduboy.dat"
+   ],
+   "thumbs": "Arduboy Inc - Arduboy"
+  },
+  "manufacturer": "Kevin Bates",
+  "name": "Arduboy",
+  "platforms": [
+   "arduboy"
+  ],
+  "ss_id": 263,
+  "year": 2015
+ },
+ "astrocade": {
+  "hardware": "console",
+  "manufacturer": "Bally",
+  "name": "Astrocade",
+  "platforms": [
+   "astrocade"
+  ],
+  "ss_id": 44,
+  "year": 1978
+ },
+ "atari2600": {
+  "hardware": "console",
+  "libretro": {
+   "dats": [
+    "metadat/no-intro/Atari - 2600.dat"
+   ],
+   "meta": "Atari - 2600",
+   "thumbs": "Atari - 2600"
+  },
+  "manufacturer": "Atari",
+  "name": "Atari 2600",
+  "platforms": [
+   "atari2600"
+  ],
+  "ss_id": 26,
+  "year": 1977
+ },
+ "atari5200": {
+  "hardware": "console",
+  "libretro": {
+   "dats": [
+    "metadat/no-intro/Atari - 5200.dat"
+   ],
+   "meta": "Atari - 5200",
+   "thumbs": "Atari - 5200"
+  },
+  "manufacturer": "Atari",
+  "name": "Atari 5200",
+  "platforms": [
+   "atari5200"
+  ],
+  "ss_id": 40,
+  "year": 1982
+ },
+ "atari7800": {
+  "hardware": "console",
+  "libretro": {
+   "dats": [
+    "metadat/no-intro/Atari - 7800.dat"
+   ],
+   "meta": "Atari - 7800",
+   "thumbs": "Atari - 7800"
+  },
+  "manufacturer": "Atari",
+  "name": "Atari 7800",
+  "platforms": [
+   "atari7800"
+  ],
+  "ss_id": 41,
+  "year": 1986
+ },
+ "atari800": {
+  "hardware": "computer",
+  "libretro": {
+   "dats": [
+    "metadat/no-intro/Atari - 8-bit Family.dat"
+   ],
+   "thumbs": "Atari - 8-bit"
+  },
+  "manufacturer": "Atari",
+  "name": "Atari 800",
+  "platforms": [
+   "atari800"
+  ],
+  "ss_id": 43,
+  "year": 1979
+ },
+ "atarist": {
+  "hardware": "computer",
+  "libretro": {
+   "dats": [
+    "metadat/no-intro/Atari - ST.dat"
+   ],
+   "thumbs": "Atari - ST"
+  },
+  "manufacturer": "Atari",
+  "name": "Atari ST",
+  "platforms": [
+   "atarist"
+  ],
+  "ss_id": 42,
+  "year": 1985
+ },
+ "atom": {
+  "hardware": "computer",
+  "manufacturer": "Acorn Computers",
+  "name": "Atom",
+  "platforms": [
+   "atom"
+  ],
+  "ss_id": 36,
+  "year": 1979
+ },
+ "atomiswave": {
+  "arcade": true,
+  "hardware": "arcade",
+  "libretro": {
+   "arcade": true,
+   "dats": [
+    "dat/Atomiswave.dat"
+   ],
+   "thumbs": "Atomiswave"
+  },
+  "manufacturer": "Sammy",
+  "name": "Atomiswave",
+  "platforms": [
+   "atomiswave",
+   "arcade"
+  ],
+  "ss_id": 53,
+  "year": 2003
+ },
+ "bbcmicro": {
+  "hardware": "computer",
+  "manufacturer": "Acorn Computers",
+  "name": "BBC Micro",
+  "platforms": [
+   "bbcmicro"
+  ],
+  "ss_id": 37,
+  "year": 1981
+ },
+ "beena": {
+  "hardware": "console",
+  "libretro": {
+   "dats": [
+    "metadat/no-intro/Sega - Beena.dat"
+   ],
+   "thumbs": "Sega - Beena"
+  },
+  "manufacturer": "Sega",
+  "name": "Advanced Pico Beena",
+  "platforms": [
+   "beena"
+  ],
+  "ss_id": null,
+  "year": 2005
+ },
+ "bennugd": {
+  "hardware": "computer",
+  "manufacturer": "SplinterGU",
+  "name": "Bennu Game Development",
+  "platforms": [
+   "pc"
+  ],
+  "ss_id": 135,
+  "year": 2008
+ },
+ "bk": {
+  "hardware": "computer",
+  "manufacturer": "Elektronika",
+  "name": "Elektronika BK",
+  "platforms": [
+   "bk"
+  ],
+  "ss_id": 93,
+  "year": 1985
+ },
+ "bstone": {
+  "hardware": "port",
+  "manufacturer": "Ports",
+  "name": "Blake Stone",
+  "platforms": [
+   "pc"
+  ],
+  "ss_id": 135,
+  "year": 1993
+ },
+ "c128": {
+  "hardware": "computer",
+  "manufacturer": "Commodore",
+  "name": "Commodore 128",
+  "platforms": [
+   "c64"
+  ],
+  "ss_id": 66,
+  "year": 1985
+ },
+ "c20": {
+  "hardware": "computer",
+  "libretro": {
+   "dats": [
+    "metadat/no-intro/Commodore - VIC-20.dat"
+   ],
+   "thumbs": "Commodore - VIC-20"
+  },
+  "manufacturer": "Commodore",
+  "name": "Commodore VIC-20",
+  "platforms": [
+   "c20"
+  ],
+  "ss_id": 73,
+  "year": 1980
+ },
+ "c64": {
+  "hardware": "computer",
+  "libretro": {
+   "dats": [
+    "metadat/no-intro/Commodore - 64.dat"
+   ],
+   "thumbs": "Commodore - 64"
+  },
+  "manufacturer": "Commodore",
+  "name": "Commodore 64",
+  "platforms": [
+   "c64"
+  ],
+  "ss_id": 66,
+  "year": 1982
+ },
+ "camplynx": {
+  "hardware": "computer",
+  "manufacturer": "Camputers",
+  "name": "Camputers Lynx",
+  "platforms": [
+   "camplynx"
+  ],
+  "ss_id": 88,
+  "year": 1983
+ },
+ "cannonball": {
+  "hardware": "port",
+  "manufacturer": "Ports",
+  "name": "Cannonball",
+  "platforms": [
+   "pc"
+  ],
+  "ss_id": 135,
+  "year": null
+ },
+ "cassettevision": {
+  "hardware": "console",
+  "manufacturer": "Epoch",
+  "name": "Cassette Vision",
+  "platforms": [
+   "cassettevision"
+  ],
+  "ss_id": 300,
+  "year": 1981
+ },
+ "catacomb": {
+  "hardware": "port",
+  "manufacturer": "Ports",
+  "name": "CatacombGL",
+  "platforms": [
+   "pc"
+  ],
+  "ss_id": 135,
+  "year": 1991
+ },
+ "cave3rd": {
+  "arcade": true,
+  "hardware": "arcade",
+  "libretro": {
+   "arcade": true,
+   "dats": [],
+   "thumbs": "MAME"
+  },
+  "manufacturer": "Sega",
+  "name": "Cave CV1000",
+  "platforms": [
+   "cave3rd",
+   "arcade"
+  ],
+  "ss_id": 75,
+  "year": 2004
+ },
+ "cavestory": {
+  "hardware": "port",
+  "libretro": {
+   "dats": [],
+   "thumbs": "Cave Story"
+  },
+  "manufacturer": "Daisuke \"Pixel\" Amaya",
+  "name": "Cave Story",
+  "platforms": [
+   "pc"
+  ],
+  "ss_id": 135,
+  "year": 2004
+ },
+ "cdi": {
+  "hardware": "console",
+  "libretro": {
+   "dats": [
+    "metadat/redump/Philips - CD-i.dat"
+   ],
+   "thumbs": "Philips - CD-i"
+  },
+  "manufacturer": "Philips",
+  "name": "CD-i",
+  "platforms": [
+   "cdi"
+  ],
+  "ss_id": 133,
+  "year": 1990
+ },
+ "cdogs": {
+  "hardware": "port",
+  "manufacturer": "Ports",
+  "name": "C-Dogs SDL",
+  "platforms": [
+   "pc"
+  ],
+  "ss_id": 135,
+  "year": 1997
+ },
+ "cgenie": {
+  "hardware": "computer",
+  "manufacturer": "EACA",
+  "name": "Colour Genie",
+  "platforms": [
+   "cgenie"
+  ],
+  "ss_id": null,
+  "year": 1982
+ },
+ "cgenius": {
+  "hardware": "port",
+  "manufacturer": "The Commander Genius Team",
+  "name": "Commander Genius",
+  "platforms": [
+   "pc"
+  ],
+  "ss_id": 135,
+  "year": 1990
+ },
+ "channelf": {
+  "hardware": "console",
+  "libretro": {
+   "dats": [
+    "metadat/no-intro/Fairchild - Channel F.dat"
+   ],
+   "meta": "Fairchild - Channel F",
+   "thumbs": "Fairchild - Channel F"
+  },
+  "manufacturer": "Fairchild",
+  "name": "Channel-F",
+  "platforms": [
+   "channelf"
+  ],
+  "ss_id": 80,
+  "year": 1976
+ },
+ "chihiro": {
+  "arcade": true,
+  "hardware": "arcade",
+  "libretro": {
+   "arcade": true,
+   "dats": [],
+   "thumbs": "MAME"
+  },
+  "manufacturer": "Sega & Microsoft",
+  "name": "Sega Chihiro",
+  "platforms": [
+   "sega",
+   "arcade"
+  ],
+  "ss_id": 75,
+  "year": 2002
+ },
+ "coco": {
+  "hardware": "computer",
+  "manufacturer": "Tandy Radio Shack",
+  "name": "Color Computer",
+  "platforms": [
+   "coco"
+  ],
+  "ss_id": 144,
+  "year": 1980
+ },
+ "colecovision": {
+  "hardware": "console",
+  "libretro": {
+   "dats": [
+    "metadat/no-intro/Coleco - ColecoVision.dat"
+   ],
+   "meta": "Coleco - ColecoVision",
+   "thumbs": "Coleco - ColecoVision"
+  },
+  "manufacturer": "Coleco",
+  "name": "ColecoVision",
+  "platforms": [
+   "colecovision"
+  ],
+  "ss_id": 48,
+  "year": 1982
+ },
+ "commanderx16": {
+  "hardware": "computer",
+  "manufacturer": "The 8-Bit Guy",
+  "name": "Commander X16",
+  "platforms": [
+   "commanderx16"
+  ],
+  "ss_id": null,
+  "year": 2019
+ },
+ "corsixth": {
+  "hardware": "port",
+  "manufacturer": "Ports",
+  "name": "CorsixTH",
+  "platforms": [
+   "pc"
+  ],
+  "ss_id": 135,
+  "year": null
+ },
+ "cplus4": {
+  "hardware": "computer",
+  "libretro": {
+   "dats": [
+    "metadat/no-intro/Commodore - Plus-4.dat"
+   ],
+   "thumbs": "Commodore - Plus-4"
+  },
+  "manufacturer": "Commodore",
+  "name": "Commodore Plus4",
+  "platforms": [
+   "cplus4"
+  ],
+  "ss_id": 99,
+  "year": 1984
+ },
+ "crvision": {
+  "hardware": "console",
+  "libretro": {
+   "dats": [
+    "metadat/no-intro/VTech - CreatiVision.dat"
+   ],
+   "thumbs": "VTech - CreatiVision"
+  },
+  "manufacturer": "VTech",
+  "name": "CreatiVision",
+  "platforms": [
+   "crvision"
+  ],
+  "ss_id": 241,
+  "year": 1982
+ },
+ "ctvboy": {
+  "hardware": "console",
+  "manufacturer": "Gakken",
+  "name": "Compact Vision TV Boy",
+  "platforms": [
+   "ctvboy"
+  ],
+  "ss_id": null,
+  "year": 1983
+ },
+ "daphne": {
+  "arcade": true,
+  "hardware": "arcade",
+  "libretro": {
+   "arcade": true,
+   "dats": [],
+   "thumbs": "MAME"
+  },
+  "manufacturer": "Arcade",
+  "name": "Daphne",
+  "platforms": [
+   "alg",
+   "daphne",
+   "arcade"
+  ],
+  "ss_id": 49,
+  "year": 1983
+ },
+ "devilutionx": {
+  "hardware": "port",
+  "manufacturer": "Ports",
+  "name": "Diablo",
+  "platforms": [
+   "pc"
+  ],
+  "ss_id": 135,
+  "year": 1996
+ },
+ "dice": {
+  "arcade": true,
+  "hardware": "arcade",
+  "manufacturer": "Arcade",
+  "name": "DICE",
+  "platforms": [
+   "dice",
+   "arcade"
+  ],
+  "ss_id": 75,
+  "year": 1972
+ },
+ "doom3": {
+  "hardware": "port",
+  "manufacturer": "Ports",
+  "name": "Doom 3",
+  "platforms": [
+   "pc"
+  ],
+  "ss_id": 135,
+  "year": 2004
+ },
+ "dos": {
+  "hardware": "computer",
+  "libretro": {
+   "dats": [
+    "dat/DOS.dat"
+   ],
+   "thumbs": "DOS"
+  },
+  "manufacturer": "Microsoft",
+  "name": "Dos (x86)",
+  "platforms": [
+   "pc"
+  ],
+  "ss_id": 135,
+  "year": 1981
+ },
+ "dragon64": {
+  "hardware": "computer",
+  "manufacturer": "Dragon Data",
+  "name": "Dragon 64",
+  "platforms": [
+   "dragon64"
+  ],
+  "ss_id": null,
+  "year": 1983
+ },
+ "dreamcast": {
+  "hardware": "console",
+  "libretro": {
+   "dats": [
+    "metadat/redump/Sega - Dreamcast.dat"
+   ],
+   "thumbs": "Sega - Dreamcast"
+  },
+  "manufacturer": "Sega",
+  "name": "Dreamcast",
+  "platforms": [
+   "dreamcast"
+  ],
+  "ss_id": 23,
+  "year": 1998
+ },
+ "dxx-rebirth": {
+  "hardware": "port",
+  "manufacturer": "Ports",
+  "name": "DXX Rebirth",
+  "platforms": [
+   "pc"
+  ],
+  "ss_id": 135,
+  "year": 1998
+ },
+ "easyrpg": {
+  "hardware": "port",
+  "manufacturer": "EasyRPG Team",
+  "name": "EasyRPG",
+  "platforms": [
+   "easyrpg"
+  ],
+  "ss_id": 231,
+  "year": 2000
+ },
+ "ecwolf": {
+  "hardware": "port",
+  "manufacturer": "Ports",
+  "name": "ECWolf",
+  "platforms": [
+   "pc"
+  ],
+  "ss_id": 135,
+  "year": 2013
+ },
+ "eduke32": {
+  "hardware": "port",
+  "manufacturer": "Ports",
+  "name": "EDuke32",
+  "platforms": [
+   "pc"
+  ],
+  "ss_id": 135,
+  "year": null
+ },
+ "electron": {
+  "hardware": "computer",
+  "manufacturer": "Acorn Computers",
+  "name": "Electron",
+  "platforms": [
+   "electron"
+  ],
+  "ss_id": 85,
+  "year": 1983
+ },
+ "enterprise": {
+  "hardware": "computer",
+  "libretro": {
+   "dats": [
+    "dat/Enterprise - 128.dat"
+   ],
+   "thumbs": "Enterprise - 128"
+  },
+  "manufacturer": "Enterprise Computers",
+  "name": "Enterprise",
+  "platforms": [
+   "enterprise"
+  ],
+  "ss_id": null,
+  "year": 1985
+ },
+ "etlegacy": {
+  "hardware": "port",
+  "manufacturer": "Ports",
+  "name": "Wolfenstein - Enemy Territory",
+  "platforms": [
+   "pc"
+  ],
+  "ss_id": 135,
+  "year": 2010
+ },
+ "fallout1-ce": {
+  "hardware": "port",
+  "manufacturer": "Ports",
+  "name": "Fallout Community Edition",
+  "platforms": [
+   "pc"
+  ],
+  "ss_id": 135,
+  "year": 1997
+ },
+ "fallout2-ce": {
+  "hardware": "port",
+  "manufacturer": "Ports",
+  "name": "Fallout 2 Community Edition",
+  "platforms": [
+   "pc"
+  ],
+  "ss_id": 135,
+  "year": 1998
+ },
+ "fbneo": {
+  "arcade": true,
+  "hardware": "arcade",
+  "libretro": {
+   "arcade": true,
+   "dats": [
+    "metadat/fbneo-split/FBNeo - Arcade Games.dat"
+   ],
+   "thumbs": "FBNeo - Arcade Games"
+  },
+  "manufacturer": "Arcade",
+  "name": "Final Burn Neo",
+  "platforms": [
+   "arcade"
+  ],
+  "ss_id": 75,
+  "year": 2019
+ },
+ "fds": {
+  "hardware": "console",
+  "libretro": {
+   "dats": [
+    "metadat/no-intro/Nintendo - Family Computer Disk System.dat"
+   ],
+   "meta": "Nintendo - Family Computer Disk System",
+   "thumbs": "Nintendo - Family Computer Disk System"
+  },
+  "manufacturer": "Nintendo",
+  "name": "Family Computer Disk System",
+  "platforms": [
+   "fds"
+  ],
+  "ss_id": 106,
+  "year": 1986
+ },
+ "flash": {
+  "hardware": "port",
+  "manufacturer": "Adobe",
+  "name": "Flash Player",
+  "platforms": [
+   "flash"
+  ],
+  "ss_id": null,
+  "year": 1996
+ },
+ "flatpak": {
+  "hardware": "",
+  "manufacturer": "",
+  "name": "Applications",
+  "platforms": [
+   "pc"
+  ],
+  "ss_id": 135,
+  "year": null
+ },
+ "fm7": {
+  "hardware": "computer",
+  "manufacturer": "Fujitsu",
+  "name": "FM-7",
+  "platforms": [
+   "fm7"
+  ],
+  "ss_id": 97,
+  "year": 1982
+ },
+ "fmtowns": {
+  "hardware": "computer",
+  "libretro": {
+   "dats": [
+    "metadat/redump/Fujitsu - FM Towns.dat"
+   ],
+   "thumbs": "FM Towns"
+  },
+  "manufacturer": "Fujitsu",
+  "name": "FM-TOWNS",
+  "platforms": [
+   "fmtowns"
+  ],
+  "ss_id": 253,
+  "year": 1987
+ },
+ "fury": {
+  "hardware": "port",
+  "manufacturer": "Ports",
+  "name": "Ion Fury",
+  "platforms": [
+   "pc"
+  ],
+  "ss_id": 135,
+  "year": 2019
+ },
+ "gaelco": {
+  "arcade": true,
+  "hardware": "arcade",
+  "libretro": {
+   "arcade": true,
+   "dats": [],
+   "thumbs": "MAME"
+  },
+  "manufacturer": "Sega",
+  "name": "Gaelco",
+  "platforms": [
+   "gaelco",
+   "arcade"
+  ],
+  "ss_id": 75,
+  "year": 1999
+ },
+ "gamate": {
+  "hardware": "portable",
+  "manufacturer": "Bitcorp",
+  "name": "Gamate",
+  "platforms": [
+   "gamate"
+  ],
+  "ss_id": 266,
+  "year": 1990
+ },
+ "gameandwatch": {
+  "hardware": "portable",
+  "libretro": {
+   "dats": [
+    "dat/Handheld Electronic Game.dat"
+   ],
+   "thumbs": "Handheld Electronic Game"
+  },
+  "manufacturer": "Nintendo",
+  "name": "Game and Watch",
+  "platforms": [
+   "gameandwatch"
+  ],
+  "ss_id": 52,
+  "year": 1980
+ },
+ "gamecom": {
+  "hardware": "portable",
+  "libretro": {
+   "dats": [
+    "metadat/no-intro/Tiger - Game.com.dat"
+   ],
+   "thumbs": "Tiger - Game.com"
+  },
+  "manufacturer": "Tiger Electronics",
+  "name": "Game.com",
+  "platforms": [
+   "gamecom"
+  ],
+  "ss_id": 121,
+  "year": 1997
+ },
+ "gamecube": {
+  "hardware": "console",
+  "libretro": {
+   "dats": [
+    "metadat/redump/Nintendo - GameCube.dat"
+   ],
+   "thumbs": "Nintendo - GameCube"
+  },
+  "manufacturer": "Nintendo",
+  "name": "GameCube",
+  "platforms": [
+   "gc"
+  ],
+  "ss_id": 13,
+  "year": 2001
+ },
+ "gamegear": {
+  "hardware": "portable",
+  "libretro": {
+   "dats": [
+    "metadat/no-intro/Sega - Game Gear.dat"
+   ],
+   "meta": "Sega - Game Gear",
+   "thumbs": "Sega - Game Gear"
+  },
+  "manufacturer": "Sega",
+  "name": "Game Gear",
+  "platforms": [
+   "gamegear"
+  ],
+  "ss_id": 21,
+  "year": 1990
+ },
+ "gamepock": {
+  "hardware": "portable",
+  "manufacturer": "Epoch",
+  "name": "Game Pocket Computer",
+  "platforms": [
+   "gamepock"
+  ],
+  "ss_id": 95,
+  "year": 1984
+ },
+ "gametank": {
+  "hardware": "console",
+  "manufacturer": "Clyde Shaffer",
+  "name": "GameTank",
+  "platforms": [
+   "gametank"
+  ],
+  "ss_id": null,
+  "year": 2022
+ },
+ "gb": {
+  "hardware": "portable",
+  "libretro": {
+   "dats": [
+    "metadat/no-intro/Nintendo - Game Boy.dat"
+   ],
+   "meta": "Nintendo - Game Boy",
+   "thumbs": "Nintendo - Game Boy"
+  },
+  "manufacturer": "Nintendo",
+  "name": "Game Boy",
+  "platforms": [
+   "gb"
+  ],
+  "ss_id": 9,
+  "year": 1989
+ },
+ "gb2players": {
+  "hardware": "portable",
+  "libretro": {
+   "dats": [],
+   "thumbs": "Nintendo - Game Boy"
+  },
+  "manufacturer": "Nintendo",
+  "name": "Game Boy (2 players)",
+  "platforms": [
+   "gb"
+  ],
+  "ss_id": 9,
+  "year": 1989
+ },
+ "gba": {
+  "hardware": "portable",
+  "libretro": {
+   "dats": [
+    "metadat/no-intro/Nintendo - Game Boy Advance.dat"
+   ],
+   "meta": "Nintendo - Game Boy Advance",
+   "thumbs": "Nintendo - Game Boy Advance"
+  },
+  "manufacturer": "Nintendo",
+  "name": "Game Boy Advance",
+  "platforms": [
+   "gba"
+  ],
+  "ss_id": 12,
+  "year": 2001
+ },
+ "gbc": {
+  "hardware": "portable",
+  "libretro": {
+   "dats": [
+    "metadat/no-intro/Nintendo - Game Boy Color.dat"
+   ],
+   "meta": "Nintendo - Game Boy Color",
+   "thumbs": "Nintendo - Game Boy Color"
+  },
+  "manufacturer": "Nintendo",
+  "name": "Game Boy Color",
+  "platforms": [
+   "gbc"
+  ],
+  "ss_id": 10,
+  "year": 1998
+ },
+ "gbc2players": {
+  "hardware": "portable",
+  "libretro": {
+   "dats": [],
+   "thumbs": "Nintendo - Game Boy Color"
+  },
+  "manufacturer": "Nintendo",
+  "name": "Game Boy Color (2 players)",
+  "platforms": [
+   "gbc"
+  ],
+  "ss_id": 10,
+  "year": 1998
+ },
+ "gmaster": {
+  "hardware": "portable",
+  "libretro": {
+   "dats": [
+    "metadat/no-intro/Hartung - Game Master.dat"
+   ],
+   "thumbs": "Hartung - Game Master"
+  },
+  "manufacturer": "Hartung",
+  "name": "Game Master",
+  "platforms": [
+   "gmaster"
+  ],
+  "ss_id": 103,
+  "year": 1990
+ },
+ "gong": {
+  "extensions": [
+   ".game"
+  ],
+  "hardware": "console",
+  "manufacturer": "Ports",
+  "name": "Pong",
+  "platforms": [
+   "gong"
+  ],
+  "ss_id": null,
+  "year": 1972
+ },
+ "gp32": {
+  "hardware": "portable",
+  "libretro": {
+   "dats": [
+    "metadat/no-intro/GamePark - GP32.dat"
+   ],
+   "thumbs": "GamePark - GP32"
+  },
+  "manufacturer": "GamePark",
+  "name": "GP32",
+  "platforms": [
+   "gp32"
+  ],
+  "ss_id": 101,
+  "year": 2001
+ },
+ "gx4000": {
+  "hardware": "console",
+  "manufacturer": "Amstrad",
+  "name": "GX4000",
+  "platforms": [
+   "gx4000"
+  ],
+  "ss_id": 87,
+  "year": 1991
+ },
+ "halflife": {
+  "hardware": "port",
+  "manufacturer": "Ports",
+  "name": "Half-Life 1",
+  "platforms": [
+   "pc"
+  ],
+  "ss_id": 135,
+  "year": 1998
+ },
+ "hcl": {
+  "hardware": "port",
+  "manufacturer": "Ports",
+  "name": "Hydra Castle Labyrinth",
+  "platforms": [
+   "pc"
+  ],
+  "ss_id": 135,
+  "year": 2011
+ },
+ "hikaru": {
+  "arcade": true,
+  "hardware": "arcade",
+  "libretro": {
+   "arcade": true,
+   "dats": [],
+   "thumbs": "MAME"
+  },
+  "manufacturer": "Sega",
+  "name": "Hikaru",
+  "platforms": [
+   "hikaru",
+   "arcade"
+  ],
+  "ss_id": 75,
+  "year": 1999
+ },
+ "hurrican": {
+  "hardware": "port",
+  "manufacturer": "Ports",
+  "name": "Hurrican",
+  "platforms": [
+   "pc"
+  ],
+  "ss_id": 135,
+  "year": 2007
+ },
+ "ikemen": {
+  "hardware": "port",
+  "manufacturer": "Elecbyte",
+  "name": "IKEMEN",
+  "platforms": [
+   "ikemen"
+  ],
+  "ss_id": null,
+  "year": 2021
+ },
+ "imageviewer": {
+  "extensions": [
+   ".jpg",
+   ".jpeg",
+   ".png",
+   ".bmp",
+   ".psd",
+   ".tga",
+   ".gif",
+   ".hdr",
+   ".pic",
+   ".ppm",
+   ".pgm",
+   ".mkv",
+   ".pdf",
+   ".mp4",
+   ".avi",
+   ".webm"
+  ],
+  "hardware": "system",
+  "manufacturer": "Misc. System",
+  "name": "Screenshots",
+  "platforms": [
+   "imageviewer"
+  ],
+  "ss_id": null,
+  "year": null
+ },
+ "intellivision": {
+  "hardware": "console",
+  "libretro": {
+   "dats": [
+    "metadat/no-intro/Mattel - Intellivision.dat"
+   ],
+   "meta": "Mattel - Intellivision",
+   "thumbs": "Mattel - Intellivision"
+  },
+  "manufacturer": "Mattel",
+  "name": "Mattel Intellivision",
+  "platforms": [
+   "intellivision"
+  ],
+  "ss_id": 115,
+  "year": 1979
+ },
+ "j2me": {
+  "extensions": [
+   ".jar"
+  ],
+  "hardware": "portable",
+  "manufacturer": "Sun",
+  "name": "Java 2 MicroEdition",
+  "platforms": [
+   "j2me"
+  ],
+  "ss_id": 302,
+  "year": 2001
+ },
+ "jaguar": {
+  "hardware": "console",
+  "libretro": {
+   "dats": [
+    "metadat/no-intro/Atari - Jaguar.dat"
+   ],
+   "meta": "Atari - Jaguar",
+   "thumbs": "Atari - Jaguar"
+  },
+  "manufacturer": "Atari",
+  "name": "Jaguar",
+  "platforms": [
+   "jaguar"
+  ],
+  "ss_id": 27,
+  "year": 1993
+ },
+ "jaguarcd": {
+  "hardware": "console",
+  "libretro": {
+   "dats": [
+    "metadat/redump/Atari - Jaguar CD.dat"
+   ],
+   "thumbs": "Atari - Jaguar"
+  },
+  "manufacturer": "Atari",
+  "name": "Jaguar CD",
+  "platforms": [
+   "jaguar"
+  ],
+  "ss_id": 27,
+  "year": 1995
+ },
+ "jazz2": {
+  "hardware": "port",
+  "manufacturer": "Ports",
+  "name": "Jazz Jackrabbit 2",
+  "platforms": [
+   "pc"
+  ],
+  "ss_id": 135,
+  "year": 1998
+ },
+ "jkdf2": {
+  "hardware": "port",
+  "manufacturer": "Ports",
+  "name": "Jedi Knight - Dark Forces 2",
+  "platforms": [
+   "pc"
+  ],
+  "ss_id": 135,
+  "year": 1993
+ },
+ "jknight": {
+  "hardware": "port",
+  "manufacturer": "Ports",
+  "name": "Star Wars - Jedi Academy",
+  "platforms": [
+   "pc"
+  ],
+  "ss_id": 135,
+  "year": 2003
+ },
+ "konamigq": {
+  "arcade": true,
+  "hardware": "arcade",
+  "manufacturer": "Konami",
+  "name": "Konami GQ",
+  "platforms": [
+   "konami",
+   "arcade"
+  ],
+  "ss_id": 75,
+  "year": 1995
+ },
+ "konamigv": {
+  "arcade": true,
+  "hardware": "arcade",
+  "manufacturer": "Konami",
+  "name": "Konami GV",
+  "platforms": [
+   "konami",
+   "arcade"
+  ],
+  "ss_id": 75,
+  "year": 1995
+ },
+ "laser310": {
+  "hardware": "computer",
+  "manufacturer": "VTech",
+  "name": "Laser 310",
+  "platforms": [
+   "laser310"
+  ],
+  "ss_id": null,
+  "year": 1984
+ },
+ "lcdgames": {
+  "arcade": true,
+  "hardware": "portable",
+  "libretro": {
+   "arcade": true,
+   "dats": [],
+   "thumbs": "Handheld Electronic Game"
+  },
+  "manufacturer": "Various",
+  "name": "LCD Games",
+  "platforms": [
+   "lcdgames"
+  ],
+  "ss_id": 75,
+  "year": 1979
+ },
+ "library": {
+  "extensions": [
+   ".jpg",
+   ".jpeg",
+   ".png",
+   ".bmp",
+   ".psd",
+   ".tga",
+   ".gif",
+   ".hdr",
+   ".pic",
+   ".ppm",
+   ".pgm",
+   ".mkv",
+   ".pdf",
+   ".mp4",
+   ".avi",
+   ".webm",
+   ".cbz",
+   ".mp3",
+   ".wav",
+   ".ogg",
+   ".flac",
+   ".mod",
+   ".xm",
+   ".stm",
+   ".s3m",
+   ".far",
+   ".it",
+   ".669",
+   ".mtm"
+  ],
+  "hardware": "system",
+  "manufacturer": "Misc. System",
+  "name": "Library",
+  "platforms": [
+   "imageviewer"
+  ],
+  "ss_id": null,
+  "year": null
+ },
+ "lindbergh": {
+  "arcade": true,
+  "hardware": "arcade",
+  "manufacturer": "Sega",
+  "name": "Sega Lindbergh",
+  "platforms": [
+   "lindbergh",
+   "arcade"
+  ],
+  "ss_id": 75,
+  "year": 2005
+ },
+ "loopy": {
+  "hardware": "console",
+  "libretro": {
+   "dats": [
+    "metadat/no-intro/Casio - Loopy.dat"
+   ],
+   "thumbs": "Casio - Loopy"
+  },
+  "manufacturer": "Casio",
+  "name": "Casio Loopy",
+  "platforms": [
+   "loopy"
+  ],
+  "ss_id": 98,
+  "year": 1995
+ },
+ "lowresnx": {
+  "hardware": "console",
+  "libretro": {
+   "dats": [
+    "dat/LowRes NX.dat"
+   ],
+   "thumbs": "LowRes NX"
+  },
+  "manufacturer": "Fantasy",
+  "name": "Lowres NX",
+  "platforms": [
+   "lowresnx"
+  ],
+  "ss_id": 244,
+  "year": 2018
+ },
+ "lutro": {
+  "hardware": "port",
+  "libretro": {
+   "dats": [
+    "dat/Lutro.dat"
+   ],
+   "thumbs": "Lutro"
+  },
+  "manufacturer": "Ports",
+  "name": "Lutro",
+  "platforms": [
+   "lutro"
+  ],
+  "ss_id": 206,
+  "year": null
+ },
+ "lynx": {
+  "hardware": "portable",
+  "libretro": {
+   "dats": [
+    "metadat/no-intro/Atari - Lynx.dat"
+   ],
+   "meta": "Atari - Lynx",
+   "thumbs": "Atari - Lynx"
+  },
+  "manufacturer": "Atari",
+  "name": "Atari Lynx",
+  "platforms": [
+   "atarilynx"
+  ],
+  "ss_id": 28,
+  "year": 1989
+ },
+ "macintosh": {
+  "hardware": "computer",
+  "manufacturer": "Apple",
+  "name": "Macintosh",
+  "platforms": [
+   "macintosh"
+  ],
+  "ss_id": 146,
+  "year": 1984
+ },
+ "mame": {
+  "arcade": true,
+  "hardware": "arcade",
+  "libretro": {
+   "arcade": true,
+   "dats": [
+    "metadat/mame/MAME.dat"
+   ],
+   "thumbs": "MAME"
+  },
+  "manufacturer": "Arcade",
+  "name": "Mame",
+  "platforms": [
+   "arcade"
+  ],
+  "ss_id": 75,
+  "year": 1997
+ },
+ "mastersystem": {
+  "hardware": "console",
+  "libretro": {
+   "dats": [
+    "metadat/no-intro/Sega - Master System - Mark III.dat"
+   ],
+   "meta": "Sega - Master System - Mark III",
+   "thumbs": "Sega - Master System - Mark III"
+  },
+  "manufacturer": "Sega",
+  "name": "Master System",
+  "platforms": [
+   "mastersystem"
+  ],
+  "ss_id": 2,
+  "year": 1985
+ },
+ "mc10": {
+  "hardware": "computer",
+  "manufacturer": "Tandy Radio Shack",
+  "name": "MC-10",
+  "platforms": [
+   "mc10"
+  ],
+  "ss_id": null,
+  "year": 1983
+ },
+ "megacd": {
+  "hardware": "console",
+  "libretro": {
+   "dats": [
+    "metadat/redump/Sega - Mega-CD - Sega CD.dat"
+   ],
+   "thumbs": "Sega - Mega-CD - Sega CD"
+  },
+  "manufacturer": "Sega",
+  "name": "Mega CD",
+  "platforms": [
+   "megacd"
+  ],
+  "ss_id": 20,
+  "year": 1991
+ },
+ "megadrive": {
+  "hardware": "console",
+  "libretro": {
+   "dats": [
+    "metadat/no-intro/Sega - Mega Drive - Genesis.dat"
+   ],
+   "meta": "Sega - Mega Drive - Genesis",
+   "thumbs": "Sega - Mega Drive - Genesis"
+  },
+  "manufacturer": "Sega",
+  "name": "Mega Drive",
+  "platforms": [
+   "genesis",
+   "megadrive"
+  ],
+  "ss_id": 1,
+  "year": 1988
+ },
+ "megadrive-msu": {
+  "hardware": "console",
+  "manufacturer": "Sega",
+  "name": "MSU-MD",
+  "platforms": [
+   "genesis",
+   "megadrive"
+  ],
+  "ss_id": 1,
+  "year": 2020
+ },
+ "megaduck": {
+  "hardware": "portable",
+  "manufacturer": "Welback Holdings",
+  "name": "Mega Duck / Cougar Boy",
+  "platforms": [
+   "megaduck"
+  ],
+  "ss_id": 90,
+  "year": 1993
+ },
+ "model1": {
+  "arcade": true,
+  "hardware": "arcade",
+  "manufacturer": "Sega",
+  "name": "Model 1",
+  "platforms": [
+   "model1",
+   "arcade"
+  ],
+  "ss_id": 75,
+  "year": 1992
+ },
+ "model2": {
+  "arcade": true,
+  "hardware": "arcade",
+  "libretro": {
+   "arcade": true,
+   "dats": [],
+   "thumbs": "MAME"
+  },
+  "manufacturer": "Sega",
+  "name": "Model 2",
+  "platforms": [
+   "model2",
+   "arcade"
+  ],
+  "ss_id": 54,
+  "year": 1993
+ },
+ "model3": {
+  "arcade": true,
+  "hardware": "arcade",
+  "libretro": {
+   "arcade": true,
+   "dats": [],
+   "thumbs": "MAME"
+  },
+  "manufacturer": "Sega",
+  "name": "Model 3",
+  "platforms": [
+   "model3",
+   "arcade"
+  ],
+  "ss_id": 55,
+  "year": 1996
+ },
+ "mohaa": {
+  "hardware": "port",
+  "manufacturer": "Ports",
+  "name": "Medal Of Honor - Allied Assault",
+  "platforms": [
+   "pc"
+  ],
+  "ss_id": 135,
+  "year": 2002
+ },
+ "moonlight": {
+  "hardware": "system",
+  "manufacturer": "Misc. System",
+  "name": "Moonlight",
+  "platforms": [
+   "moonlight"
+  ],
+  "ss_id": 138,
+  "year": null
+ },
+ "mrboom": {
+  "hardware": "port",
+  "manufacturer": "Ports",
+  "name": "MrBoom",
+  "platforms": [
+   "pc"
+  ],
+  "ss_id": 135,
+  "year": null
+ },
+ "msx1": {
+  "hardware": "computer",
+  "libretro": {
+   "dats": [
+    "metadat/no-intro/Microsoft - MSX.dat"
+   ],
+   "meta": "Microsoft - MSX",
+   "thumbs": "Microsoft - MSX"
+  },
+  "manufacturer": "Microsoft",
+  "name": "MSX1",
+  "platforms": [
+   "msx"
+  ],
+  "ss_id": 113,
+  "year": 1983
+ },
+ "msx2": {
+  "hardware": "computer",
+  "libretro": {
+   "dats": [
+    "metadat/no-intro/Microsoft - MSX2.dat"
+   ],
+   "meta": "Microsoft - MSX2",
+   "thumbs": "Microsoft - MSX2"
+  },
+  "manufacturer": "Microsoft",
+  "name": "MSX2",
+  "platforms": [
+   "msx2"
+  ],
+  "ss_id": 116,
+  "year": 1985
+ },
+ "msx2+": {
+  "hardware": "computer",
+  "manufacturer": "Microsoft",
+  "name": "MSX2+",
+  "platforms": [
+   "msx2+"
+  ],
+  "ss_id": 117,
+  "year": 1988
+ },
+ "msxturbor": {
+  "hardware": "computer",
+  "manufacturer": "Microsoft",
+  "name": "MSX Turbo-R",
+  "platforms": [
+   "msx2turbor"
+  ],
+  "ss_id": 118,
+  "year": 1990
+ },
+ "mugen": {
+  "hardware": "port",
+  "manufacturer": "Elecbyte",
+  "name": "MUGEN",
+  "platforms": [
+   "mugen"
+  ],
+  "ss_id": null,
+  "year": 1999
+ },
+ "multivision": {
+  "hardware": "console",
+  "manufacturer": "Tsukuda Original",
+  "name": "Othello Multivision",
+  "platforms": [
+   "sg-1000"
+  ],
+  "ss_id": 109,
+  "year": 1983
+ },
+ "mz2000": {
+  "hardware": "computer",
+  "manufacturer": "Sharp",
+  "name": "Sharp MZ-2000",
+  "platforms": [
+   "mz2000"
+  ],
+  "ss_id": null,
+  "year": 1982
+ },
+ "mz2500": {
+  "hardware": "computer",
+  "manufacturer": "Sharp",
+  "name": "Sharp MZ-2500",
+  "platforms": [
+   "mz2500"
+  ],
+  "ss_id": null,
+  "year": 1985
+ },
+ "mz700": {
+  "hardware": "computer",
+  "manufacturer": "Sharp",
+  "name": "Sharp MZ-700",
+  "platforms": [
+   "mz700"
+  ],
+  "ss_id": null,
+  "year": 1982
+ },
+ "mz800": {
+  "hardware": "computer",
+  "manufacturer": "Sharp",
+  "name": "Sharp MZ-800",
+  "platforms": [
+   "mz800"
+  ],
+  "ss_id": null,
+  "year": 1984
+ },
+ "mz80k": {
+  "hardware": "computer",
+  "manufacturer": "Sharp",
+  "name": "Sharp MZ-80K",
+  "platforms": [
+   "mz80k"
+  ],
+  "ss_id": null,
+  "year": 1978
+ },
+ "n64": {
+  "hardware": "console",
+  "libretro": {
+   "dats": [
+    "metadat/no-intro/Nintendo - Nintendo 64.dat"
+   ],
+   "meta": "Nintendo - Nintendo 64",
+   "thumbs": "Nintendo - Nintendo 64"
+  },
+  "manufacturer": "Nintendo",
+  "name": "Nintendo 64",
+  "platforms": [
+   "n64"
+  ],
+  "ss_id": 14,
+  "year": 1996
+ },
+ "n64dd": {
+  "hardware": "console",
+  "libretro": {
+   "dats": [
+    "metadat/no-intro/Nintendo - Nintendo 64DD.dat"
+   ],
+   "meta": "Nintendo - Nintendo 64DD",
+   "thumbs": "Nintendo - Nintendo 64DD"
+  },
+  "manufacturer": "Nintendo",
+  "name": "Nintendo 64 Disk Drive",
+  "platforms": [
+   "n64dd"
+  ],
+  "ss_id": 122,
+  "year": 1999
+ },
+ "namco11": {
+  "arcade": true,
+  "hardware": "arcade",
+  "manufacturer": "Namco",
+  "name": "Namco System 11",
+  "platforms": [
+   "namco",
+   "arcade"
+  ],
+  "ss_id": 75,
+  "year": 1994
+ },
+ "namco12": {
+  "arcade": true,
+  "hardware": "arcade",
+  "manufacturer": "Namco",
+  "name": "Namco System 12",
+  "platforms": [
+   "namco",
+   "arcade"
+  ],
+  "ss_id": 75,
+  "year": 1997
+ },
+ "namco22": {
+  "arcade": true,
+  "hardware": "arcade",
+  "libretro": {
+   "arcade": true,
+   "dats": [],
+   "thumbs": "MAME"
+  },
+  "manufacturer": "Namco",
+  "name": "Namco System 22",
+  "platforms": [
+   "namco",
+   "arcade"
+  ],
+  "ss_id": 75,
+  "year": 1992
+ },
+ "namco2x6": {
+  "arcade": true,
+  "hardware": "arcade",
+  "libretro": {
+   "arcade": true,
+   "dats": [],
+   "thumbs": "MAME"
+  },
+  "manufacturer": "Sony / Namco",
+  "name": "Namco System 246/256",
+  "platforms": [
+   "namco",
+   "sega",
+   "arcade"
+  ],
+  "ss_id": 75,
+  "year": 2000
+ },
+ "namco3xx": {
+  "arcade": true,
+  "hardware": "arcade",
+  "manufacturer": "Namco",
+  "name": "Namco 3xx",
+  "platforms": [
+   "namco",
+   "arcade"
+  ],
+  "ss_id": 75,
+  "year": 2007
+ },
+ "naomi": {
+  "arcade": true,
+  "hardware": "arcade",
+  "libretro": {
+   "arcade": true,
+   "dats": [],
+   "thumbs": "Sega - Naomi"
+  },
+  "manufacturer": "Sega",
+  "name": "Naomi",
+  "platforms": [
+   "naomi",
+   "arcade"
+  ],
+  "ss_id": 56,
+  "year": 1998
+ },
+ "naomi2": {
+  "arcade": true,
+  "hardware": "arcade",
+  "libretro": {
+   "arcade": true,
+   "dats": [],
+   "thumbs": "Sega - Naomi 2"
+  },
+  "manufacturer": "Sega",
+  "name": "Naomi 2",
+  "platforms": [
+   "naomi2",
+   "arcade"
+  ],
+  "ss_id": 75,
+  "year": 2000
+ },
+ "nds": {
+  "hardware": "portable",
+  "libretro": {
+   "dats": [
+    "metadat/no-intro/Nintendo - Nintendo DS.dat"
+   ],
+   "meta": "Nintendo - Nintendo DS",
+   "thumbs": "Nintendo - Nintendo DS"
+  },
+  "manufacturer": "Nintendo",
+  "name": "Nintendo DS",
+  "platforms": [
+   "nds"
+  ],
+  "ss_id": 15,
+  "year": 2004
+ },
+ "neogeo": {
+  "arcade": true,
+  "hardware": "console",
+  "libretro": {
+   "arcade": true,
+   "dats": [
+    "dat/SNK - Neo Geo.dat"
+   ],
+   "thumbs": "SNK - Neo Geo"
+  },
+  "manufacturer": "SNK",
+  "name": "Neo-Geo",
+  "platforms": [
+   "neogeo",
+   "arcade"
+  ],
+  "ss_id": 142,
+  "year": 1990
+ },
+ "neogeocd": {
+  "hardware": "console",
+  "libretro": {
+   "dats": [
+    "metadat/redump/SNK - Neo Geo CD.dat"
+   ],
+   "thumbs": "SNK - Neo Geo CD"
+  },
+  "manufacturer": "SNK",
+  "name": "Neo-Geo CD",
+  "platforms": [
+   "neogeocd"
+  ],
+  "ss_id": 70,
+  "year": 1994
+ },
+ "nes": {
+  "hardware": "console",
+  "libretro": {
+   "dats": [
+    "metadat/no-intro/Nintendo - Nintendo Entertainment System.dat"
+   ],
+   "meta": "Nintendo - Nintendo Entertainment System",
+   "thumbs": "Nintendo - Nintendo Entertainment System"
+  },
+  "manufacturer": "Nintendo",
+  "name": "Nintendo Entertainment System",
+  "platforms": [
+   "nes"
+  ],
+  "ss_id": 3,
+  "year": 1983
+ },
+ "ngage": {
+  "hardware": "portable",
+  "manufacturer": "Nokia",
+  "name": "N-Gage",
+  "platforms": [
+   "ngage"
+  ],
+  "ss_id": 30,
+  "year": 2003
+ },
+ "ngp": {
+  "hardware": "portable",
+  "libretro": {
+   "dats": [
+    "metadat/no-intro/SNK - Neo Geo Pocket.dat"
+   ],
+   "meta": "SNK - Neo Geo Pocket",
+   "thumbs": "SNK - Neo Geo Pocket"
+  },
+  "manufacturer": "SNK",
+  "name": "Neo-Geo Pocket",
+  "platforms": [
+   "ngp"
+  ],
+  "ss_id": 25,
+  "year": 1998
+ },
+ "ngpc": {
+  "hardware": "portable",
+  "libretro": {
+   "dats": [
+    "metadat/no-intro/SNK - Neo Geo Pocket Color.dat"
+   ],
+   "meta": "SNK - Neo Geo Pocket Color",
+   "thumbs": "SNK - Neo Geo Pocket Color"
+  },
+  "manufacturer": "SNK",
+  "name": "Neo-Geo Pocket Color",
+  "platforms": [
+   "ngpc"
+  ],
+  "ss_id": 82,
+  "year": 1999
+ },
+ "odcommander": {
+  "hardware": "port",
+  "manufacturer": "Ports",
+  "name": "OD-Commander",
+  "platforms": [
+   "odcommander"
+  ],
+  "ss_id": null,
+  "year": 2022
+ },
+ "odyssey2": {
+  "hardware": "console",
+  "libretro": {
+   "dats": [
+    "metadat/no-intro/Magnavox - Odyssey2.dat"
+   ],
+   "meta": "Magnavox - Odyssey2",
+   "thumbs": "Magnavox - Odyssey2"
+  },
+  "manufacturer": "Magnavox - Philips",
+  "name": "Odyssey2",
+  "platforms": [
+   "odyssey2"
+  ],
+  "ss_id": 104,
+  "year": 1978
+ },
+ "openbor": {
+  "hardware": "port",
+  "manufacturer": "Ports",
+  "name": "OpenBOR",
+  "platforms": [
+   "openbor"
+  ],
+  "ss_id": 214,
+  "year": null
+ },
+ "opengoal": {
+  "hardware": "port",
+  "manufacturer": "Naughty Dog",
+  "name": "OpenGOAL",
+  "platforms": [
+   "pc"
+  ],
+  "ss_id": 135,
+  "year": 2001
+ },
+ "openjazz": {
+  "hardware": "port",
+  "manufacturer": "Ports",
+  "name": "Jazz Jackrabbit",
+  "platforms": [
+   "pc"
+  ],
+  "ss_id": 135,
+  "year": 1994
+ },
+ "oricatmos": {
+  "hardware": "computer",
+  "manufacturer": "Tangerine Computer Systems",
+  "name": "Oric Atmos",
+  "platforms": [
+   "oricatmos"
+  ],
+  "ss_id": 131,
+  "year": 1984
+ },
+ "pc60": {
+  "hardware": "computer",
+  "manufacturer": "NEC",
+  "name": "PC-6000",
+  "platforms": [
+   "pc60"
+  ],
+  "ss_id": null,
+  "year": 1981
+ },
+ "pc80": {
+  "hardware": "computer",
+  "manufacturer": "NEC",
+  "name": "PC-8001",
+  "platforms": [
+   "pc80"
+  ],
+  "ss_id": null,
+  "year": 1979
+ },
+ "pc88": {
+  "hardware": "computer",
+  "manufacturer": "NEC",
+  "name": "PC-8800",
+  "platforms": [
+   "pc88"
+  ],
+  "ss_id": 221,
+  "year": 1981
+ },
+ "pc98": {
+  "hardware": "computer",
+  "libretro": {
+   "dats": [
+    "metadat/redump/NEC - PC-98.dat"
+   ],
+   "thumbs": "NEC - PC-98"
+  },
+  "manufacturer": "NEC",
+  "name": "PC-9800",
+  "platforms": [
+   "pc98"
+  ],
+  "ss_id": 208,
+  "year": 1982
+ },
+ "pcengine": {
+  "hardware": "console",
+  "libretro": {
+   "dats": [
+    "metadat/no-intro/NEC - PC Engine - TurboGrafx 16.dat"
+   ],
+   "meta": "NEC - PC Engine - TurboGrafx 16",
+   "thumbs": "NEC - PC Engine - TurboGrafx 16"
+  },
+  "manufacturer": "NEC",
+  "name": "PC Engine",
+  "platforms": [
+   "pcengine"
+  ],
+  "ss_id": 31,
+  "year": 1987
+ },
+ "pcenginecd": {
+  "hardware": "console",
+  "libretro": {
+   "dats": [
+    "metadat/redump/NEC - PC Engine CD - TurboGrafx-CD.dat"
+   ],
+   "thumbs": "NEC - PC Engine CD - TurboGrafx-CD"
+  },
+  "manufacturer": "NEC",
+  "name": "PC Engine CD",
+  "platforms": [
+   "pcenginecd"
+  ],
+  "ss_id": 114,
+  "year": 1988
+ },
+ "pcfx": {
+  "hardware": "console",
+  "libretro": {
+   "dats": [
+    "metadat/redump/NEC - PC-FX.dat"
+   ],
+   "thumbs": "NEC - PC-FX"
+  },
+  "manufacturer": "NEC",
+  "name": "PC-FX",
+  "platforms": [
+   "pcfx"
+  ],
+  "ss_id": 72,
+  "year": 1994
+ },
+ "pcw": {
+  "hardware": "computer",
+  "manufacturer": "Amstrad",
+  "name": "Amstrad PCW",
+  "platforms": [
+   "pcw"
+  ],
+  "ss_id": null,
+  "year": 1985
+ },
+ "pdp1": {
+  "hardware": "computer",
+  "manufacturer": "Digital Equipment Corporation",
+  "name": "PDP-1",
+  "platforms": [
+   "pdp1"
+  ],
+  "ss_id": null,
+  "year": 1961
+ },
+ "pet": {
+  "hardware": "computer",
+  "manufacturer": "Commodore",
+  "name": "Commodore PET",
+  "platforms": [
+   "pet"
+  ],
+  "ss_id": 240,
+  "year": 1977
+ },
+ "pico": {
+  "hardware": "console",
+  "libretro": {
+   "dats": [
+    "metadat/no-intro/Sega - PICO.dat"
+   ],
+   "thumbs": "Sega - PICO"
+  },
+  "manufacturer": "Sega",
+  "name": "Sega Pico",
+  "platforms": [
+   "pico"
+  ],
+  "ss_id": 250,
+  "year": 1993
+ },
+ "pico8": {
+  "hardware": "console",
+  "libretro": {
+   "dats": [
+    "dat/PICO-8.dat"
+   ],
+   "thumbs": "PICO-8"
+  },
+  "manufacturer": "Fantasy",
+  "name": "Pico-8",
+  "platforms": [
+   "pico8"
+  ],
+  "ss_id": 234,
+  "year": 2015
+ },
+ "pokemini": {
+  "hardware": "portable",
+  "libretro": {
+   "dats": [
+    "metadat/no-intro/Nintendo - Pokemon Mini.dat"
+   ],
+   "thumbs": "Nintendo - Pokemon Mini"
+  },
+  "manufacturer": "Nintendo",
+  "name": "Pokemon Mini",
+  "platforms": [
+   "pokemini"
+  ],
+  "ss_id": 211,
+  "year": 2001
+ },
+ "ports": {
+  "extensions": [
+   ".sh",
+   ".squashfs"
+  ],
+  "hardware": "port",
+  "manufacturer": "Ports",
+  "name": "Ports",
+  "platforms": [
+   "pc"
+  ],
+  "ss_id": 135,
+  "year": null
+ },
+ "prboom": {
+  "hardware": "port",
+  "libretro": {
+   "dats": [
+    "dat/DOOM.dat"
+   ],
+   "thumbs": "DOOM"
+  },
+  "manufacturer": "Ports",
+  "name": "PrBoom",
+  "platforms": [
+   "pc"
+  ],
+  "ss_id": 135,
+  "year": null
+ },
+ "ps2": {
+  "hardware": "console",
+  "libretro": {
+   "dats": [
+    "metadat/redump/Sony - PlayStation 2.dat"
+   ],
+   "thumbs": "Sony - PlayStation 2"
+  },
+  "manufacturer": "Sony",
+  "name": "PlayStation 2",
+  "platforms": [
+   "ps2"
+  ],
+  "ss_id": 58,
+  "year": 2000
+ },
+ "ps3": {
+  "hardware": "console",
+  "libretro": {
+   "dats": [
+    "metadat/redump/Sony - PlayStation 3.dat"
+   ],
+   "thumbs": "Sony - PlayStation 3"
+  },
+  "manufacturer": "Sony",
+  "name": "PlayStation 3",
+  "platforms": [
+   "ps3"
+  ],
+  "ss_id": 59,
+  "year": 2006
+ },
+ "ps4": {
+  "hardware": "console",
+  "manufacturer": "Sony",
+  "name": "PlayStation 4",
+  "platforms": [
+   "ps4"
+  ],
+  "ss_id": 60,
+  "year": 2013
+ },
+ "psp": {
+  "hardware": "portable",
+  "libretro": {
+   "dats": [
+    "metadat/redump/Sony - PlayStation Portable.dat"
+   ],
+   "meta": "Sony - PlayStation Portable",
+   "thumbs": "Sony - PlayStation Portable"
+  },
+  "manufacturer": "Sony",
+  "name": "PlayStation Portable",
+  "platforms": [
+   "psp"
+  ],
+  "ss_id": 61,
+  "year": 2004
+ },
+ "psvita": {
+  "hardware": "portable",
+  "libretro": {
+   "dats": [
+    "metadat/no-intro/Sony - PlayStation Vita.dat"
+   ],
+   "thumbs": "Sony - PlayStation Vita"
+  },
+  "manufacturer": "Sony",
+  "name": "PlayStation Vita",
+  "platforms": [
+   "psvita"
+  ],
+  "ss_id": 62,
+  "year": 2012
+ },
+ "psx": {
+  "hardware": "console",
+  "libretro": {
+   "dats": [
+    "metadat/redump/Sony - PlayStation.dat"
+   ],
+   "thumbs": "Sony - PlayStation"
+  },
+  "manufacturer": "Sony",
+  "name": "PlayStation",
+  "platforms": [
+   "psx"
+  ],
+  "ss_id": 57,
+  "year": 1994
+ },
+ "pv1000": {
+  "hardware": "console",
+  "libretro": {
+   "dats": [
+    "metadat/no-intro/Casio - PV-1000.dat"
+   ],
+   "thumbs": "Casio - PV-1000"
+  },
+  "manufacturer": "Casio",
+  "name": "PV-1000",
+  "platforms": [
+   "pv1000"
+  ],
+  "ss_id": 74,
+  "year": 1983
+ },
+ "pv2000": {
+  "hardware": "console",
+  "manufacturer": "Casio",
+  "name": "PV-2000",
+  "platforms": [
+   "pv2000"
+  ],
+  "ss_id": null,
+  "year": 1983
+ },
+ "pygame": {
+  "hardware": "library",
+  "manufacturer": "Pygame Team",
+  "name": "Pygame",
+  "platforms": [
+   "pygame"
+  ],
+  "ss_id": null,
+  "year": 2000
+ },
+ "pyxel": {
+  "hardware": "console",
+  "manufacturer": "Fantasy",
+  "name": "pyxel",
+  "platforms": [
+   "pyxel"
+  ],
+  "ss_id": null,
+  "year": 2021
+ },
+ "quake": {
+  "hardware": "port",
+  "manufacturer": "Ports",
+  "name": "Quake",
+  "platforms": [
+   "pc"
+  ],
+  "ss_id": 135,
+  "year": 1996
+ },
+ "quake2": {
+  "hardware": "port",
+  "manufacturer": "Ports",
+  "name": "Quake II",
+  "platforms": [
+   "pc"
+  ],
+  "ss_id": 135,
+  "year": 1997
+ },
+ "quake3": {
+  "hardware": "port",
+  "manufacturer": "Ports",
+  "name": "Quake III",
+  "platforms": [
+   "pc"
+  ],
+  "ss_id": 135,
+  "year": 1999
+ },
+ "raze": {
+  "hardware": "port",
+  "manufacturer": "Ports",
+  "name": "Raze",
+  "platforms": [
+   "pc"
+  ],
+  "ss_id": 135,
+  "year": null
+ },
+ "recordings": {
+  "extensions": [
+   ".mkv",
+   ".mp4",
+   ".avi",
+   ".webm",
+   ".mp3",
+   ".wav",
+   ".ogg",
+   ".flac"
+  ],
+  "hardware": "system",
+  "manufacturer": "Misc. System",
+  "name": "Recordings",
+  "platforms": [
+   "imageviewer"
+  ],
+  "ss_id": null,
+  "year": null
+ },
+ "reminiscence": {
+  "hardware": "port",
+  "manufacturer": "Ports",
+  "name": "REminiscence",
+  "platforms": [
+   "pc"
+  ],
+  "ss_id": 135,
+  "year": 1992
+ },
+ "rott": {
+  "hardware": "port",
+  "manufacturer": "Ports",
+  "name": "Rise of the Triad",
+  "platforms": [
+   "pc"
+  ],
+  "ss_id": 135,
+  "year": 1994
+ },
+ "rtcw": {
+  "hardware": "port",
+  "manufacturer": "Ports",
+  "name": "Return To Castle Wolfenstein",
+  "platforms": [
+   "pc"
+  ],
+  "ss_id": 135,
+  "year": 2001
+ },
+ "rx78": {
+  "hardware": "computer",
+  "manufacturer": "Bandai",
+  "name": "RX-78",
+  "platforms": [
+   "rx78"
+  ],
+  "ss_id": null,
+  "year": 1983
+ },
+ "samcoupe": {
+  "hardware": "computer",
+  "manufacturer": "Miles Gordon Technology",
+  "name": "SAM Coupé",
+  "platforms": [
+   "samcoupe"
+  ],
+  "ss_id": 213,
+  "year": 1989
+ },
+ "satellaview": {
+  "hardware": "console",
+  "libretro": {
+   "dats": [
+    "metadat/no-intro/Nintendo - Satellaview.dat"
+   ],
+   "meta": "Nintendo - Satellaview",
+   "thumbs": "Nintendo - Satellaview"
+  },
+  "manufacturer": "Nintendo",
+  "name": "Satellaview",
+  "platforms": [
+   "satellaview"
+  ],
+  "ss_id": 107,
+  "year": 1995
+ },
+ "saturn": {
+  "hardware": "console",
+  "libretro": {
+   "dats": [
+    "metadat/redump/Sega - Saturn.dat"
+   ],
+   "thumbs": "Sega - Saturn"
+  },
+  "manufacturer": "Sega",
+  "name": "Saturn",
+  "platforms": [
+   "saturn"
+  ],
+  "ss_id": 22,
+  "year": 1994
+ },
+ "sc3000": {
+  "hardware": "computer",
+  "manufacturer": "Sega",
+  "name": "SC-3000",
+  "platforms": [
+   "sg-1000"
+  ],
+  "ss_id": 109,
+  "year": 1983
+ },
+ "scummvm": {
+  "hardware": "computer",
+  "libretro": {
+   "dats": [
+    "dat/ScummVM.dat"
+   ],
+   "thumbs": "ScummVM"
+  },
+  "manufacturer": "LucasArts",
+  "name": "ScummVM",
+  "platforms": [
+   "scummvm"
+  ],
+  "ss_id": 123,
+  "year": 1987
+ },
+ "scv": {
+  "hardware": "console",
+  "libretro": {
+   "dats": [
+    "metadat/no-intro/Epoch - Super Cassette Vision.dat"
+   ],
+   "meta": "Epoch - Super Cassette Vision",
+   "thumbs": "Epoch - Super Cassette Vision"
+  },
+  "manufacturer": "Epoch",
+  "name": "Super Cassette Vision",
+  "platforms": [
+   "scv"
+  ],
+  "ss_id": 67,
+  "year": 1984
+ },
+ "sdlpop": {
+  "hardware": "port",
+  "manufacturer": "Ports",
+  "name": "SdlPop",
+  "platforms": [
+   "pc"
+  ],
+  "ss_id": 135,
+  "year": null
+ },
+ "sega32x": {
+  "hardware": "console",
+  "libretro": {
+   "dats": [
+    "metadat/no-intro/Sega - 32X.dat"
+   ],
+   "meta": "Sega - 32X",
+   "thumbs": "Sega - 32X"
+  },
+  "manufacturer": "Sega",
+  "name": "32x",
+  "platforms": [
+   "sega32x"
+  ],
+  "ss_id": 19,
+  "year": 1994
+ },
+ "segaai": {
+  "hardware": "computer",
+  "manufacturer": "Sega",
+  "name": "Sega AI Computer",
+  "platforms": [
+   "segaai"
+  ],
+  "ss_id": null,
+  "year": 1986
+ },
+ "sg1000": {
+  "hardware": "console",
+  "libretro": {
+   "dats": [
+    "metadat/no-intro/Sega - SG-1000.dat"
+   ],
+   "meta": "Sega - SG-1000",
+   "thumbs": "Sega - SG-1000"
+  },
+  "manufacturer": "Sega",
+  "name": "SG-1000",
+  "platforms": [
+   "sg-1000"
+  ],
+  "ss_id": 109,
+  "year": 1983
+ },
+ "sgb": {
+  "hardware": "console",
+  "libretro": {
+   "dats": [
+    "metadat/no-intro/Nintendo - Game Boy.dat"
+   ],
+   "thumbs": "Nintendo - Game Boy"
+  },
+  "manufacturer": "Nintendo",
+  "name": "Super Game Boy",
+  "platforms": [
+   "sgb"
+  ],
+  "ss_id": 127,
+  "year": 1994
+ },
+ "sgb-msu1": {
+  "hardware": "console",
+  "manufacturer": "Nintendo",
+  "name": "Super Game Boy MSU1",
+  "platforms": [
+   "sgb-msu1"
+  ],
+  "ss_id": null,
+  "year": 1994
+ },
+ "singe": {
+  "arcade": true,
+  "hardware": "arcade",
+  "manufacturer": "Arcade",
+  "name": "Singe",
+  "platforms": [
+   "alg",
+   "daphne",
+   "arcade"
+  ],
+  "ss_id": 49,
+  "year": 1990
+ },
+ "snes": {
+  "hardware": "console",
+  "libretro": {
+   "dats": [
+    "metadat/no-intro/Nintendo - Super Nintendo Entertainment System.dat"
+   ],
+   "meta": "Nintendo - Super Nintendo Entertainment System",
+   "thumbs": "Nintendo - Super Nintendo Entertainment System"
+  },
+  "manufacturer": "Nintendo",
+  "name": "Super Nintendo Entertainment System",
+  "platforms": [
+   "snes"
+  ],
+  "ss_id": 4,
+  "year": 1990
+ },
+ "snes-msu1": {
+  "hardware": "console",
+  "libretro": {
+   "dats": [],
+   "thumbs": "Nintendo - Super Nintendo Entertainment System"
+  },
+  "manufacturer": "Nintendo",
+  "name": "Super Disc System (MSU1)",
+  "platforms": [
+   "snes-msu1"
+  ],
+  "ss_id": 210,
+  "year": 1991
+ },
+ "socrates": {
+  "hardware": "console",
+  "manufacturer": "VTech",
+  "name": "Socrates",
+  "platforms": [
+   "socrates"
+  ],
+  "ss_id": null,
+  "year": 1988
+ },
+ "solarus": {
+  "hardware": "port",
+  "manufacturer": "Solarus Team",
+  "name": "Solarus",
+  "platforms": [
+   "solarus"
+  ],
+  "ss_id": 223,
+  "year": 2011
+ },
+ "sonic-mania": {
+  "hardware": "port",
+  "manufacturer": "Sega",
+  "name": "Sonic Mania",
+  "platforms": [
+   "pc"
+  ],
+  "ss_id": 135,
+  "year": 2017
+ },
+ "sonic3-air": {
+  "hardware": "port",
+  "manufacturer": "Sega",
+  "name": "Sonic 3 A.I.R.",
+  "platforms": [
+   "pc"
+  ],
+  "ss_id": 135,
+  "year": 2019
+ },
+ "sonicretro": {
+  "hardware": "port",
+  "manufacturer": "Sega",
+  "name": "Sonic Retro Engine",
+  "platforms": [
+   "sonicretro"
+  ],
+  "ss_id": null,
+  "year": 2021
+ },
+ "spectravideo": {
+  "hardware": "computer",
+  "manufacturer": "Spectravideo",
+  "name": "Spectravideo SV-328",
+  "platforms": [
+   "spectravideo"
+  ],
+  "ss_id": 218,
+  "year": 1983
+ },
+ "steam": {
+  "hardware": "",
+  "manufacturer": "Valve",
+  "name": "Steam",
+  "platforms": [
+   "windows"
+  ],
+  "ss_id": 138,
+  "year": null
+ },
+ "sufami": {
+  "hardware": "console",
+  "libretro": {
+   "dats": [
+    "metadat/no-intro/Nintendo - Sufami Turbo.dat"
+   ],
+   "meta": "Nintendo - Sufami Turbo",
+   "thumbs": "Nintendo - Sufami Turbo"
+  },
+  "manufacturer": "Bandai",
+  "name": "SuFami Turbo",
+  "platforms": [
+   "sufami"
+  ],
+  "ss_id": 108,
+  "year": 1996
+ },
+ "superbroswar": {
+  "hardware": "port",
+  "manufacturer": "Ports",
+  "name": "Super Mario War",
+  "platforms": [
+   "pc"
+  ],
+  "ss_id": 135,
+  "year": 2006
+ },
+ "supergrafx": {
+  "hardware": "console",
+  "libretro": {
+   "dats": [
+    "metadat/no-intro/NEC - PC Engine SuperGrafx.dat"
+   ],
+   "thumbs": "NEC - PC Engine SuperGrafx"
+  },
+  "manufacturer": "NEC",
+  "name": "Supergrafx",
+  "platforms": [
+   "supergrafx"
+  ],
+  "ss_id": 105,
+  "year": 1989
+ },
+ "supervision": {
+  "hardware": "portable",
+  "libretro": {
+   "dats": [
+    "metadat/no-intro/Watara - Supervision.dat"
+   ],
+   "thumbs": "Watara - Supervision"
+  },
+  "manufacturer": "Watara",
+  "name": "Supervision",
+  "platforms": [
+   "supervision"
+  ],
+  "ss_id": 207,
+  "year": 1992
+ },
+ "supracan": {
+  "hardware": "console",
+  "libretro": {
+   "dats": [
+    "metadat/no-intro/Funtech - Super Acan.dat"
+   ],
+   "thumbs": "Funtech - Super Acan"
+  },
+  "manufacturer": "Funtech Entertainment",
+  "name": "Super A'Can",
+  "platforms": [
+   "supracan"
+  ],
+  "ss_id": 100,
+  "year": 1995
+ },
+ "sv8000": {
+  "hardware": "console",
+  "manufacturer": "Bandai",
+  "name": "Super Vision 8000",
+  "platforms": [
+   "sv8000"
+  ],
+  "ss_id": null,
+  "year": 1979
+ },
+ "systemsp": {
+  "arcade": true,
+  "hardware": "arcade",
+  "libretro": {
+   "arcade": true,
+   "dats": [],
+   "thumbs": "MAME"
+  },
+  "manufacturer": "Sega",
+  "name": "Sega System SP",
+  "platforms": [
+   "systemsp",
+   "arcade"
+  ],
+  "ss_id": 75,
+  "year": 2004
+ },
+ "taitofx1": {
+  "arcade": true,
+  "hardware": "arcade",
+  "manufacturer": "Taito",
+  "name": "Taito FX-1",
+  "platforms": [
+   "taito",
+   "arcade"
+  ],
+  "ss_id": 75,
+  "year": 1995
+ },
+ "taitognet": {
+  "arcade": true,
+  "hardware": "arcade",
+  "manufacturer": "Taito",
+  "name": "Taito G-Net",
+  "platforms": [
+   "taito",
+   "arcade"
+  ],
+  "ss_id": 75,
+  "year": 1998
+ },
+ "tecmotps": {
+  "arcade": true,
+  "hardware": "arcade",
+  "manufacturer": "Tecmo",
+  "name": "Tecmo TPS",
+  "platforms": [
+   "tecmo",
+   "arcade"
+  ],
+  "ss_id": 75,
+  "year": 1997
+ },
+ "theforceengine": {
+  "hardware": "port",
+  "manufacturer": "Ports",
+  "name": "The Force Engine",
+  "platforms": [
+   "pc"
+  ],
+  "ss_id": 135,
+  "year": 1995
+ },
+ "thextech": {
+  "hardware": "port",
+  "manufacturer": "Wohlstand",
+  "name": "TheXTech",
+  "platforms": [
+   "thextech"
+  ],
+  "ss_id": null,
+  "year": 2020
+ },
+ "thomson": {
+  "hardware": "computer",
+  "manufacturer": "Thomson",
+  "name": "Thomson - MO/TO (Theodore)",
+  "platforms": [
+   "thomson"
+  ],
+  "ss_id": 141,
+  "year": 1984
+ },
+ "ti99": {
+  "hardware": "computer",
+  "manufacturer": "Texas Instruments",
+  "name": "TI-99",
+  "platforms": [
+   "ti99"
+  ],
+  "ss_id": 205,
+  "year": 1981
+ },
+ "tic80": {
+  "hardware": "console",
+  "libretro": {
+   "dats": [
+    "dat/TIC-80.dat"
+   ],
+   "thumbs": "TIC-80"
+  },
+  "manufacturer": "Fantasy",
+  "name": "TIC-80",
+  "platforms": [
+   "tic80"
+  ],
+  "ss_id": 222,
+  "year": 2016
+ },
+ "traider": {
+  "hardware": "port",
+  "manufacturer": "Core Design",
+  "name": "Tomb Raider I, II & III",
+  "platforms": [
+   "pc"
+  ],
+  "ss_id": 135,
+  "year": 1996
+ },
+ "triforce": {
+  "arcade": true,
+  "hardware": "arcade",
+  "libretro": {
+   "arcade": true,
+   "dats": [],
+   "thumbs": "MAME"
+  },
+  "manufacturer": "Namco, Sega, Nintendo",
+  "name": "Triforce",
+  "platforms": [
+   "triforce",
+   "arcade"
+  ],
+  "ss_id": 75,
+  "year": 2003
+ },
+ "trs80": {
+  "hardware": "computer",
+  "manufacturer": "Tandy Radio Shack",
+  "name": "TRS-80",
+  "platforms": [
+   "trs80"
+  ],
+  "ss_id": null,
+  "year": 1977
+ },
+ "tutor": {
+  "hardware": "computer",
+  "manufacturer": "Tomy",
+  "name": "Tutor",
+  "platforms": [
+   "tutor"
+  ],
+  "ss_id": null,
+  "year": 1983
+ },
+ "tvc": {
+  "hardware": "computer",
+  "libretro": {
+   "dats": [
+    "dat/Videoton - TV-Computer.dat"
+   ],
+   "thumbs": "Videoton - TV-Computer"
+  },
+  "manufacturer": "Videoton",
+  "name": "Videoton TVC",
+  "platforms": [
+   "tvc"
+  ],
+  "ss_id": null,
+  "year": 1986
+ },
+ "tvgames": {
+  "hardware": "console",
+  "manufacturer": "Various",
+  "name": "Plug and Play TV Games",
+  "platforms": [
+   "tvgames"
+  ],
+  "ss_id": null,
+  "year": 2002
+ },
+ "tyrian": {
+  "hardware": "port",
+  "manufacturer": "Ports",
+  "name": "Tyrian",
+  "platforms": [
+   "pc"
+  ],
+  "ss_id": 135,
+  "year": 1995
+ },
+ "uqm": {
+  "hardware": "port",
+  "manufacturer": "Ports",
+  "name": "Ur-Quan Masters",
+  "platforms": [
+   "pc"
+  ],
+  "ss_id": 135,
+  "year": 1992
+ },
+ "uzdoom": {
+  "hardware": "port",
+  "manufacturer": "Ports",
+  "name": "UZDoom",
+  "platforms": [
+   "pc"
+  ],
+  "ss_id": 135,
+  "year": null
+ },
+ "uzebox": {
+  "hardware": "console",
+  "libretro": {
+   "dats": [
+    "dat/Uzebox.dat"
+   ],
+   "thumbs": "Uzebox"
+  },
+  "manufacturer": "Atmel",
+  "name": "Uzebox",
+  "platforms": [
+   "uzebox"
+  ],
+  "ss_id": 216,
+  "year": 2008
+ },
+ "vc4000": {
+  "hardware": "console",
+  "libretro": {
+   "dats": [
+    "metadat/no-intro/Interton - VC 4000.dat"
+   ],
+   "thumbs": "Interton - VC 4000"
+  },
+  "manufacturer": "Interton",
+  "name": "VC 4000",
+  "platforms": [
+   "vc4000"
+  ],
+  "ss_id": 281,
+  "year": 1978
+ },
+ "vectrex": {
+  "hardware": "console",
+  "libretro": {
+   "dats": [
+    "metadat/no-intro/GCE - Vectrex.dat"
+   ],
+   "meta": "GCE - Vectrex",
+   "thumbs": "GCE - Vectrex"
+  },
+  "manufacturer": "MB",
+  "name": "Vectrex",
+  "platforms": [
+   "vectrex"
+  ],
+  "ss_id": 102,
+  "year": 1982
+ },
+ "vemulator": {
+  "extensions": [
+   ".vms",
+   ".dci",
+   ".bin"
+  ],
+  "hardware": "console",
+  "manufacturer": "Sega",
+  "name": "Dreamcast VMU",
+  "platforms": [
+   "vemulator"
+  ],
+  "ss_id": null,
+  "year": 1998
+ },
+ "vgmplay": {
+  "hardware": "computer",
+  "manufacturer": "Various",
+  "name": "Video Game Music Player",
+  "platforms": [
+   "vgmplay"
+  ],
+  "ss_id": null,
+  "year": 1980
+ },
+ "videopacplus": {
+  "hardware": "console",
+  "libretro": {
+   "dats": [
+    "metadat/no-intro/Philips - Videopac+.dat"
+   ],
+   "thumbs": "Philips - Videopac+"
+  },
+  "manufacturer": "Philips",
+  "name": "Videopac+ G7400",
+  "platforms": [
+   "videopac"
+  ],
+  "ss_id": 104,
+  "year": 1983
+ },
+ "vircon32": {
+  "hardware": "console",
+  "libretro": {
+   "dats": [
+    "dat/Vircon32.dat"
+   ],
+   "thumbs": "Vircon32"
+  },
+  "manufacturer": "Fantasy",
+  "name": "vircon32",
+  "platforms": [
+   "vircon32"
+  ],
+  "ss_id": 272,
+  "year": 2022
+ },
+ "virtualboy": {
+  "hardware": "console",
+  "libretro": {
+   "dats": [
+    "metadat/no-intro/Nintendo - Virtual Boy.dat"
+   ],
+   "meta": "Nintendo - Virtual Boy",
+   "thumbs": "Nintendo - Virtual Boy"
+  },
+  "manufacturer": "Nintendo",
+  "name": "Virtual Boy",
+  "platforms": [
+   "virtualboy"
+  ],
+  "ss_id": 11,
+  "year": 1995
+ },
+ "vis": {
+  "hardware": "computer",
+  "manufacturer": "Tandy / Memorex",
+  "name": "Tandy Video Information System",
+  "platforms": [
+   "vis"
+  ],
+  "ss_id": null,
+  "year": 1992
+ },
+ "vpinball": {
+  "hardware": "pinball",
+  "manufacturer": "Randy Davis",
+  "name": "Visual Pinball X",
+  "platforms": [
+   "vpinball"
+  ],
+  "ss_id": 198,
+  "year": 2000
+ },
+ "vsmile": {
+  "hardware": "console",
+  "libretro": {
+   "dats": [
+    "metadat/no-intro/VTech - V.Smile.dat"
+   ],
+   "thumbs": "VTech - V.Smile"
+  },
+  "manufacturer": "VTech",
+  "name": "V.Smile",
+  "platforms": [
+   "vsmile"
+  ],
+  "ss_id": 120,
+  "year": 2005
+ },
+ "wasm4": {
+  "hardware": "console",
+  "libretro": {
+   "dats": [
+    "dat/WASM-4.dat"
+   ],
+   "thumbs": "WASM-4"
+  },
+  "manufacturer": "Fantasy",
+  "name": "wasm4",
+  "platforms": [
+   "wasm4"
+  ],
+  "ss_id": 262,
+  "year": 2021
+ },
+ "wii": {
+  "hardware": "console",
+  "libretro": {
+   "dats": [
+    "metadat/redump/Nintendo - Wii.dat"
+   ],
+   "thumbs": "Nintendo - Wii"
+  },
+  "manufacturer": "Nintendo",
+  "name": "Wii",
+  "platforms": [
+   "wii"
+  ],
+  "ss_id": 16,
+  "year": 2006
+ },
+ "wiiu": {
+  "hardware": "console",
+  "libretro": {
+   "dats": [
+    "dat/Nintendo - Wii U.dat"
+   ],
+   "thumbs": "Nintendo - Wii U"
+  },
+  "manufacturer": "Nintendo",
+  "name": "Wii U",
+  "platforms": [
+   "wiiu"
+  ],
+  "ss_id": 18,
+  "year": 2012
+ },
+ "windows": {
+  "hardware": "computer",
+  "manufacturer": "Microsoft",
+  "name": "Windows",
+  "platforms": [
+   "windows"
+  ],
+  "ss_id": 138,
+  "year": 1992
+ },
+ "windows_installers": {
+  "hardware": "computer",
+  "manufacturer": "Microsoft",
+  "name": "Install a new Windows game",
+  "platforms": [
+   "windows"
+  ],
+  "ss_id": 138,
+  "year": 1992
+ },
+ "wswan": {
+  "hardware": "portable",
+  "libretro": {
+   "dats": [
+    "metadat/no-intro/Bandai - WonderSwan.dat"
+   ],
+   "meta": "Bandai - WonderSwan",
+   "thumbs": "Bandai - WonderSwan"
+  },
+  "manufacturer": "Bandai",
+  "name": "WonderSwan",
+  "platforms": [
+   "wonderswan"
+  ],
+  "ss_id": 45,
+  "year": 1999
+ },
+ "wswanc": {
+  "hardware": "portable",
+  "libretro": {
+   "dats": [
+    "metadat/no-intro/Bandai - WonderSwan Color.dat"
+   ],
+   "meta": "Bandai - WonderSwan Color",
+   "thumbs": "Bandai - WonderSwan Color"
+  },
+  "manufacturer": "Bandai",
+  "name": "WonderSwan Color",
+  "platforms": [
+   "wonderswancolor"
+  ],
+  "ss_id": 46,
+  "year": 2000
+ },
+ "x1": {
+  "hardware": "computer",
+  "libretro": {
+   "dats": [
+    "metadat/no-intro/Sharp - X1.dat"
+   ],
+   "thumbs": "Sharp - X1"
+  },
+  "manufacturer": "Sharp",
+  "name": "Sharp X1",
+  "platforms": [
+   "x1"
+  ],
+  "ss_id": 220,
+  "year": 1982
+ },
+ "x68000": {
+  "hardware": "computer",
+  "libretro": {
+   "dats": [
+    "metadat/no-intro/Sharp - X68000.dat"
+   ],
+   "thumbs": "Sharp - X68000"
+  },
+  "manufacturer": "Sharp",
+  "name": "Sharp X68000",
+  "platforms": [
+   "x68000"
+  ],
+  "ss_id": 79,
+  "year": 1987
+ },
+ "xbox": {
+  "hardware": "console",
+  "libretro": {
+   "dats": [
+    "metadat/redump/Microsoft - Xbox.dat"
+   ],
+   "thumbs": "Microsoft - Xbox"
+  },
+  "manufacturer": "Microsoft",
+  "name": "Xbox",
+  "platforms": [
+   "xbox"
+  ],
+  "ss_id": 32,
+  "year": 2003
+ },
+ "xbox360": {
+  "hardware": "console",
+  "libretro": {
+   "dats": [
+    "metadat/redump/Microsoft - Xbox 360.dat"
+   ],
+   "thumbs": "Microsoft - Xbox 360"
+  },
+  "manufacturer": "Microsoft",
+  "name": "Xbox 360",
+  "platforms": [
+   "xbox360"
+  ],
+  "ss_id": 33,
+  "year": 2005
+ },
+ "xegs": {
+  "hardware": "computer",
+  "manufacturer": "Atari",
+  "name": "Atari XE Game System",
+  "platforms": [
+   "xegs"
+  ],
+  "ss_id": 43,
+  "year": 1987
+ },
+ "xrick": {
+  "hardware": "port",
+  "manufacturer": "Ports",
+  "name": "xrick",
+  "platforms": [
+   "pc"
+  ],
+  "ss_id": 135,
+  "year": null
+ },
+ "zc210": {
+  "hardware": "console",
+  "manufacturer": "Ports",
+  "name": "Zelda Classic",
+  "platforms": [
+   "pc"
+  ],
+  "ss_id": 135,
+  "year": 1999
+ },
+ "zn1": {
+  "arcade": true,
+  "hardware": "arcade",
+  "manufacturer": "Sony / Capcom",
+  "name": "Sony ZN-1",
+  "platforms": [
+   "sony",
+   "capcom",
+   "arcade"
+  ],
+  "ss_id": 75,
+  "year": 1995
+ },
+ "zn2": {
+  "arcade": true,
+  "hardware": "arcade",
+  "manufacturer": "Sony / Capcom",
+  "name": "Sony ZN-2",
+  "platforms": [
+   "sony",
+   "capcom",
+   "arcade"
+  ],
+  "ss_id": 75,
+  "year": 1997
+ },
+ "zx81": {
+  "hardware": "computer",
+  "libretro": {
+   "dats": [
+    "dat/Sinclair - ZX 81.dat"
+   ],
+   "thumbs": "Sinclair - ZX 81"
+  },
+  "manufacturer": "Sinclair",
+  "name": "ZX81",
+  "platforms": [
+   "zx81"
+  ],
+  "ss_id": 77,
+  "year": 1981
+ },
+ "zxspectrum": {
+  "hardware": "computer",
+  "libretro": {
+   "dats": [
+    "dat/Sinclair - ZX Spectrum.dat"
+   ],
+   "thumbs": "Sinclair - ZX Spectrum"
+  },
+  "manufacturer": "Sinclair",
+  "name": "ZX Spectrum",
+  "platforms": [
+   "zxspectrum"
+  ],
+  "ss_id": 76,
+  "year": 1982
+ }
+}

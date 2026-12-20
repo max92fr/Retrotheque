@@ -1,0 +1,14 @@
+# Données personnelles : ne jamais publier
+config.json
+config.tmp
+sauvegardes/
+corbeille/
+_retrotheque/
+web/logos/
+
+__pycache__/
+*.pyc
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
