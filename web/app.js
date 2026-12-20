@@ -160,12 +160,16 @@ function renderSidebar() {
   const q = S.query.toLowerCase();
   let items = S.systems.filter((s) => !q || s.name.toLowerCase().includes(q) || s.id.includes(q) || `${s.manufacturer || ""} ${s.group || ""}`.toLowerCase().includes(q));
   const hidden = new Set(S.config?.hidden_systems || []);
+  if (S.sysFilter === "hidden" && S.config && !hidden.size) {  // dernier système réaffiché : retour à la liste normale
+    S.sysFilter = "games";
+    $$(".side-filter .chip").forEach((x) => x.classList.toggle("on", x.dataset.f === "games"));
+  }
   if (S.sysFilter === "hidden") items = items.filter((s) => hidden.has(s.id));
   else items = items.filter((s) => !hidden.has(s.id));
   if (S.sysFilter === "games") items = items.filter((s) => s.files > 0);
   if (S.sysFilter === "todo") items = items.filter(sysTodo);
   const hc = $("#hiddenChip");
-  if (hc) { hc.hidden = !hidden.size && S.sysFilter !== "hidden"; hc.lastChild.textContent = String(hidden.size); }
+  if (hc) { hc.hidden = !hidden.size; hc.lastChild.textContent = String(hidden.size); }
   const groups = {};
   for (const s of items) (groups[s.group || s.manufacturer || "Autres"] ||= []).push(s);
   const frag = document.createDocumentFragment();
@@ -452,6 +456,7 @@ function renderCollection(body) {
   const d = S.sys;
   const counts = Object.fromEntries(FILTERS.map(([id, , fn]) => [id, d.games.filter(fn).length]));
   if (!d.dat.downloaded) delete counts.unknown;
+  if (S.filter !== "all" && !counts[S.filter]) S.filter = "all";  // filtre vidé (ex. dernier jeu masqué réaffiché)
   const tb = h("div", { class: "toolbar" },
     h("div", { class: "search-box" }, icon("search"), h("input", { class: "input", type: "search", placeholder: "Nom, fichier, genre…", value: S.search, oninput: debounce((e) => { S.search = e.target.value; drawGames(); }, 120) })),
     h("div", { class: "filters" }, FILTERS.filter(([id]) => id === "all" || counts[id]).map(([id, lbl]) =>
@@ -525,7 +530,8 @@ function drawGames() {
 // Nom affiché : celui de la gamelist, sinon le nom de référence (DAT) sans ses balises, sinon le fichier
 const dispName = (g) => g.name || (g.dat ? g.dat.name.replace(/\s*[\(\[].*$/, "") : g.stem);
 
-function coverOf(g) { return g.media.thumbnail || g.media.boxart || g.media.image || g.media.titleshot || g.media.marquee || null; }
+// Même ordre que Batocera : la boîte 3D, si elle existe, passe avant la jaquette 2D
+function coverOf(g) { return g.media.boxart || g.media.thumbnail || g.media.image || g.media.titleshot || g.media.marquee || null; }
 
 function imgEl(src, cls = "") {
   if (!src) return null;
@@ -564,7 +570,7 @@ function gameCard(g) {
 }
 
 function gameRow(g) {
-  const cov = g.media.thumbnail || g.media.image;
+  const cov = g.media.boxart || g.media.thumbnail || g.media.image;
   const ok = (b) => (b ? "on" : "");
   const tr = h("tr", { class: "row" + (S.sel.has(g.rel) ? " selected" : ""), onclick: (e) => (e.ctrlKey || e.shiftKey ? toggleSel(g, tr) : openGame(g.rel)) },
     h("td", {}, h("div", { class: "checkbox" + (S.sel.has(g.rel) ? " on" : ""), onclick: (e) => { e.stopPropagation(); toggleSel(g, tr); } }, icon("check"))),
@@ -627,7 +633,7 @@ function bulkMediaDialog() {
     }));
     extra.replaceChildren(
       cb(opt.overwrite, isText() ? "Remplacer le texte déjà présent" : "Remplacer les visuels déjà présents", () => { opt.overwrite = !opt.overwrite; }),
-      !isText() ? cb(opt.clear3d, "Ne plus utiliser les boîtes 3D (retire la balise « Boîte 3D », fichiers conservés)", () => { opt.clear3d = !opt.clear3d; }) : "",
+      !isText() && opt.tag !== "boxart" ? cb(opt.clear3d, "Ne plus utiliser les boîtes 3D (retire la balise « Boîte 3D », fichiers conservés)", () => { opt.clear3d = !opt.clear3d; }) : "",
       opt.tag === "desc" ? cb(opt.translate, "Traduire en français les descriptions dans une autre langue (DeepL)", () => { opt.translate = !opt.translate; }) : "");
   };
   sel.onchange = () => {
@@ -649,7 +655,7 @@ function bulkMediaDialog() {
         if (!opt.order.length) return toast("Cochez au moins une source", "warn");
         close();
         startJob("media_refresh", { tag: opt.tag, sources: [...opt.order], overwrite: opt.overwrite,
-          clear_tags: !isText() && opt.clear3d ? ["boxart"] : [], translate: opt.tag === "desc" && opt.translate });
+          clear_tags: !isText() && opt.tag !== "boxart" && opt.clear3d ? ["boxart"] : [], translate: opt.tag === "desc" && opt.translate });
       } }, icon("download"), "Lancer"))));
   m.hidden = false;
   m.onclick = (e) => { if (e.target === m) close(); };
@@ -712,7 +718,7 @@ async function renderMissing(body) {
   body.replaceChildren(h("div", { class: "skeleton", style: { height: "300px" } }));
   if (!S.sys.dat.available) {
     body.replaceChildren(h("div", { class: "empty-state" }, h("div", { class: "big" }, icon("file")), h("h3", {}, "Pas de liste de référence pour ce système"),
-      h("p", {}, "Les listes complètes couvrent les consoles, portables et ordinateurs principaux (No-Intro, Redump, FBNeo, MAME).")));
+      h("p", {}, "Ni Libretro, ni MAME, ni Batocera ne publient de liste pour ce système (jeux Windows, flippers, portages…).")));
     return;
   }
   if (!S.sys.dat.downloaded) {

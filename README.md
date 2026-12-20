@@ -111,7 +111,7 @@ retrotheque/
 │  ├─ library.py            logique : systèmes, fiches, scraping
 │  ├─ gamelist.py           lecture et écriture des gamelist.xml (sans perte)
 │  ├─ scanner.py            inventaire des fichiers, empreintes CRC
-│  ├─ dats.py               listes complètes (DAT libretro), 1G1R
+│  ├─ dats.py               listes complètes (DAT libretro, MAME, Batocera), 1G1R
 │  ├─ media.py              conventions de nommage des médias
 │  ├─ cleaner.py            analyse, nettoyage, rangement, variantes
 │  ├─ arcade.py             romsets arcade : vérification et reconstruction
@@ -131,7 +131,7 @@ Le cache (listes DAT téléchargées, empreintes CRC, aperçus) est rangé sur l
 ## Entretien
 
 - **Nouveau système Batocera** : `python tools/build_catalog.py` (nécessite `pip install pyyaml`) relit la liste officielle des systèmes de Batocera.
-- **Associer une liste DAT à un système** : ajoutez une ligne dans `app/data/libretro_map.json`, puis relancez `build_catalog.py`.
+- **Associer une liste DAT à un système** : ajoutez une ligne dans `app/data/libretro_map.json`, puis relancez `build_catalog.py`. Les chemins `mame:…` (code et listes de logiciels de MAME) et `batocera:_info.txt` sont aussi acceptés.
 - **Mettre à jour une liste de jeux** : bouton *Mettre à jour* dans l'onglet *Manquants*.
 - **Ajouter une source** : créez une classe dans `app/scrapers/` (méthode `search` qui renvoie des `Candidate`), puis déclarez-la dans `app/scrapers/__init__.py`.
 

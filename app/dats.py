@@ -1,5 +1,10 @@
 """Listes de jeux complètes (DAT No-Intro, Redump, FBNeo, MAME…) issues de libretro-database.
 
+Quand libretro n'a pas de liste, d'autres sources la remplacent :
+  « mame:hash/x.xml »        liste de logiciels de MAME (petites consoles, ordinateurs)
+  « mame:src/mame/x.cpp »    jeux d'une carte d'arcade, déclarés dans le code de MAME
+  « batocera:_info.txt »     tableau des jeux que Batocera écrit dans le dossier du système
+
 Permet de savoir pour chaque système quels jeux existent, lesquels sont présents,
 et d'identifier un fichier par son CRC ou son nom.
 """
@@ -9,6 +14,7 @@ import re
 import threading
 import time
 import urllib.parse
+import xml.etree.ElementTree as ET
 from difflib import SequenceMatcher
 from collections import OrderedDict
 from pathlib import Path
@@ -16,6 +22,7 @@ from pathlib import Path
 from .util import CACHE_DIR, HttpError, http_get, norm_title, strip_tags
 
 LDB_RAW = "https://raw.githubusercontent.com/libretro/libretro-database/master/"
+MAME_RAW = "https://raw.githubusercontent.com/mamedev/mame/mame0289/"
 DAT_DIR = CACHE_DIR / "dats"
 META_FIELDS = ["genre", "developer", "publisher", "releaseyear", "releasemonth", "maxusers", "franchise"]
 
@@ -95,6 +102,86 @@ def parse_clrmamepro(text: str) -> list[dict]:
     return games
 
 
+_STR = r'"((?:[^"\\]|\\.)*)"'
+_MAME_GAME = re.compile(r"\bGAMEL?\s*\(\s*([\d?]+)\s*,\s*(\w+)\s*,\s*(\w+)\s*,\s*(\w+)\s*,[^\"\n]*" + _STR
+                        + r"\s*,\s*" + _STR + r"([^\n]*)")
+
+
+def parse_mame_driver(text: str) -> list[dict]:
+    """Jeux déclarés par les macros GAME(…) d'un pilote MAME (hors BIOS et jeux mis en commentaire)."""
+    text = re.sub(r"/\*.*?\*/", " ", text, flags=re.S)
+    text = re.sub(r"^\s*//[^\n]*", "", text, flags=re.M)
+    games, bios = [], set()
+    for year, sid, parent, machine, maker, title, rest in _MAME_GAME.findall(text):
+        if "IS_BIOS_ROOT" in rest or re.search(r"\bV?BIOS\b", title):
+            bios.add(sid)
+            continue
+        g = {"id": sid, "name": title.replace('\\"', '"'), "manufacturer": maker, "machine": machine, "cloneof": parent}
+        if year.isdigit():
+            g["year"] = year
+        games.append(g)
+    for g in games:
+        if g["cloneof"] == "0" or g["cloneof"] in bios:
+            del g["cloneof"]
+    return games
+
+
+def parse_softlist(text: str) -> list[dict]:
+    """Liste de logiciels MAME (hash/*.xml)."""
+    games = []
+    for sw in ET.fromstring(text).iter("software"):
+        g = {"id": sw.get("name"), "name": sw.findtext("description") or sw.get("name"),
+             "publisher": sw.findtext("publisher"), "year": sw.findtext("year"),
+             "roms": [{"name": r.get("name"), "crc": r.get("crc")} for r in sw.iter("rom") if r.get("name")]}
+        if sw.get("cloneof"):
+            g["cloneof"] = sw.get("cloneof")
+        games.append(g)
+    return games
+
+
+def parse_batocera_info(text: str) -> list[dict]:
+    """Tableau « Jeu | … | nom.game » de _info.txt ; une ligne en retrait complète le titre du dessus."""
+    games, base, seen = [], "", set()
+    for line in text.splitlines():
+        cells = line.split("|")
+        m = re.fullmatch(r"([\w-]+)\.(?:acgame|game)", cells[-1].strip()) if len(cells) > 1 else None
+        if not m:
+            continue
+        title = cells[0].strip()
+        if line[:1].isspace():
+            title = f"{base} {title}".strip()
+        else:
+            base = title.split(" (")[0]
+        if title and m.group(1) not in seen:
+            seen.add(m.group(1))
+            games.append({"id": m.group(1), "name": title})
+    return games
+
+
+def _parse(path_in_repo: str, text: str) -> list[dict]:
+    if path_in_repo.endswith(".cpp"):
+        return parse_mame_driver(text)
+    if path_in_repo.endswith(".xml"):
+        return parse_softlist(text)
+    return parse_clrmamepro(text)
+
+
+def _batocera_games(info: dict) -> list[dict]:
+    from . import config
+    root = config.roms_root()
+    try:
+        return parse_batocera_info((root / info["id"] / "_info.txt").read_text(encoding="utf-8", errors="replace"))
+    except (OSError, TypeError):
+        return []
+
+
+def _merge_batocera(mine: list[dict], games: list[dict]) -> list[dict]:
+    """Les titres de Batocera priment (ils regroupent mieux les versions) ; année et éditeur viennent de MAME."""
+    known = {g.get("id"): g for g in games}
+    ids = {g["id"] for g in mine}
+    return [{**known.get(g["id"], {}), **g} for g in mine] + [g for g in games if g.get("id") not in ids]
+
+
 def name_flags(name: str) -> set[str]:
     return {f for f, rx in FLAG_PATTERNS.items() if rx.search(name)}
 
@@ -120,6 +207,7 @@ class DatIndex:
         self.by_norm: dict[str, list[int]] = {}
         self.by_compact: dict[str, list[int]] = {}
         seen_names: dict[str, int] = {}
+        parents: dict[int, str] = {}
         for g in games:
             name = g.get("name") or g.get("description") or g.get("comment")
             if not name:
@@ -141,12 +229,14 @@ class DatIndex:
                     "rom_names": [],
                 })
                 self.by_name.setdefault(name.casefold(), idx)
-                gid = g.get("id")  # DAT arcade (Atomiswave, Naomi…) : nom court du set = nom du fichier
-                if isinstance(gid, str) and gid and not gid.isdigit():
-                    self.by_name.setdefault(gid.casefold(), idx)
                 nt = norm_title(name)
                 self.by_norm.setdefault(nt, []).append(idx)
                 self.by_compact.setdefault(nt.replace(" ", ""), []).append(idx)
+            gid = g.get("id")  # DAT arcade (Atomiswave, Naomi…) : nom court du set = nom du fichier
+            if isinstance(gid, str) and gid and not gid.isdigit():
+                self.by_name.setdefault(gid.casefold(), idx)
+            if g.get("cloneof"):
+                parents.setdefault(idx, g["cloneof"].casefold())
             for r in roms:
                 crc = (r.get("crc") or "").upper().zfill(8) if r.get("crc") else ""
                 if crc and crc != "00000000":
@@ -156,6 +246,8 @@ class DatIndex:
                     stem = rn.rsplit(".", 1)[0] if "." in rn else rn
                     self.games[idx]["rom_names"].append(rn)
                     self.by_name.setdefault(stem.casefold(), idx)
+        # version d'un autre jeu, parfois sous un autre titre : rangée avec lui
+        self.parents = {i: self.by_name[p] for i, p in parents.items() if self.by_name.get(p, i) != i}
 
     # ------------------------------------------------------------------ correspondances
     def match(self, stem: str, crc: str | None = None) -> tuple[int | None, str]:
@@ -192,7 +284,8 @@ class DatIndex:
         """Regroupement « 1G1R » : variantes d'un même titre."""
         g: dict[str, list[int]] = OrderedDict()
         for i, game in enumerate(self.games):
-            key = norm_title(game["name"]) or game["name"].casefold()
+            ref = self.games[self.parents.get(i, i)]
+            key = norm_title(ref["name"]) or ref["name"].casefold()
             g.setdefault(key, []).append(i)
         return g
 
@@ -204,7 +297,7 @@ _dl_locks: dict[str, threading.Lock] = {}
 
 
 def _local(path_in_repo: str) -> Path:
-    return DAT_DIR / path_in_repo
+    return DAT_DIR / path_in_repo.replace("mame:", "mame/")
 
 
 def _download(path_in_repo: str, force: bool = False) -> Path:
@@ -215,7 +308,10 @@ def _download(path_in_repo: str, force: bool = False) -> Path:
         if dest.exists() and not force:
             return dest
         dest.parent.mkdir(parents=True, exist_ok=True)
-        url = LDB_RAW + urllib.parse.quote(path_in_repo)
+        if path_in_repo.startswith("mame:"):
+            url = MAME_RAW + urllib.parse.quote(path_in_repo[5:])
+        else:
+            url = LDB_RAW + urllib.parse.quote(path_in_repo)
         body, _ = http_get(url, timeout=120)
         tmp = dest.with_suffix(dest.suffix + ".part")
         tmp.write_bytes(body)
@@ -225,7 +321,7 @@ def _download(path_in_repo: str, force: bool = False) -> Path:
 
 def dat_status(info: dict) -> dict:
     lr = info.get("libretro") or {}
-    dats = lr.get("dats") or []
+    dats = [d for d in lr.get("dats") or [] if not d.startswith("batocera:")]
     if not dats:
         return {"available": False, "downloaded": False, "files": []}
     files = []
@@ -241,6 +337,8 @@ def _keep_for(key: str, g: dict) -> bool:
     if key in ("amiga1200", "amiga500"):
         aga = "(aga" in (g.get("name") or "").lower()
         return aga if key == "amiga1200" else not aga
+    if key in ("naomi", "naomi2"):
+        return g.get("machine", "").startswith("naomi2") == (key == "naomi2")
     return True
 
 
@@ -256,13 +354,17 @@ def get_index(info: dict, download: bool = True, force: bool = False) -> DatInde
             return _mem[key]
     games: list[dict] = []
     for d in dats:
+        if d.startswith("batocera:"):
+            continue
         p = _local(d)
         if not p.exists() or force:
             if not download:
                 return None
             p = _download(d, force=force)
-        games.extend(parse_clrmamepro(p.read_text(encoding="utf-8", errors="replace")))
+        games.extend(_parse(d, p.read_text(encoding="utf-8", errors="replace")))
     games = [g for g in games if _keep_for(key, g)]
+    if any(d.startswith("batocera:") for d in dats):
+        games = _merge_batocera(_batocera_games(info), games)
     idx = DatIndex(key, games, dats, bool(info.get("arcade")))
     with _lock:
         _mem[key] = idx

@@ -243,6 +243,9 @@ def _make_row(sysdir: Path, rf, el, by_name: dict, crc: str | None, idx, arcade:
     dat = None
     if idx:
         i, how = idx.match(rf.stem, crc)
+        if i is None and arcade and d.get("name") and any(x.startswith("mame:") for x in idx.sources):
+            i, how = idx.match(d["name"])  # nom de fichier propre à un émulateur : on se fie au titre
+            how = how and "titre"
         if i is not None:
             dat = {"name": idx.games[i]["name"], "how": how, "i": i}
     titles = tuple(t for t in (d.get("name"), dat and dat["name"]) if t)
@@ -425,7 +428,7 @@ def _finish(data: dict):
     data["_owned"] = owned
     data["missing_count"] = None
     if idx:
-        groups = _filtered_groups(idx)
+        groups = _filtered_groups(idx, owned)
         mc = sum(1 for g in groups.values() if not any(i in owned for i in g))
         data["missing_count"] = mc
         dat_info["total_titles"] = len(groups)
@@ -471,13 +474,13 @@ def _update_cached_row(sid: str, row: dict):
     _save_comp(data)
 
 
-def _filtered_groups(idx: dats.DatIndex) -> dict[str, list[int]]:
+def _filtered_groups(idx: dats.DatIndex, owned: set[int]) -> dict[str, list[int]]:
     hide = {k for k, v in (config.get("hide") or {}).items() if v}
     out = {}
     for key, members in idx.groups().items():
         keep = [i for i in members if not (set(idx.games[i]["flags"]) & hide)]
-        if keep:
-            out[key] = keep
+        if keep:  # une version masquée mais possédée (bootleg…) suffit à posséder le jeu
+            out[key] = members if any(i in owned for i in members) else keep
     return out
 
 
@@ -490,7 +493,7 @@ def missing(sid: str) -> dict:
     owned = data["_owned"]
     regions = config.get("regions") or []
     items = []
-    for _key, members in _filtered_groups(idx).items():
+    for _key, members in _filtered_groups(idx, owned).items():
         if any(i in owned for i in members):
             continue
 
@@ -965,7 +968,7 @@ def refresh_media(sid: str, tag: str, sources: list[str], overwrite: bool, clear
                 if got:
                     Gamelist.set_field(el, tag, got)
                 if clear_tags and not is_text and (got or g["media"].get(tag)):
-                    for t in clear_tags:  # ex. ne plus afficher les boîtes 3D
+                    for t in (t for t in clear_tags if t != tag):  # ex. ne plus afficher les boîtes 3D
                         if el.findtext(t):
                             Gamelist.set_field(el, t, None)
                             job.count(f"balises « {t} » retirées")

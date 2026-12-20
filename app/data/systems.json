@@ -44,6 +44,13 @@
  },
  "adam": {
   "hardware": "computer",
+  "libretro": {
+   "dats": [
+    "mame:hash/adam_cart.xml",
+    "mame:hash/adam_cass.xml",
+    "mame:hash/adam_flop.xml"
+   ]
+  },
   "manufacturer": "Coleco",
   "name": "ADAM",
   "platforms": [
@@ -150,6 +157,11 @@
  },
  "apfm1000": {
   "hardware": "console",
+  "libretro": {
+   "dats": [
+    "mame:hash/apfm1000.xml"
+   ]
+  },
   "manufacturer": "APF Electronics",
   "name": "M-1000",
   "platforms": [
@@ -160,6 +172,11 @@
  },
  "apple2": {
   "hardware": "computer",
+  "libretro": {
+   "dats": [
+    "metadat/tosec/Apple - II.dat"
+   ]
+  },
   "manufacturer": "Apple",
   "name": "Apple II",
   "platforms": [
@@ -170,6 +187,12 @@
  },
  "apple2gs": {
   "hardware": "computer",
+  "libretro": {
+   "dats": [
+    "mame:hash/apple2gs_flop_orig.xml",
+    "mame:hash/apple2gs_flop_misc.xml"
+   ]
+  },
   "manufacturer": "Apple",
   "name": "Apple IIGS",
   "platforms": [
@@ -197,6 +220,11 @@
  },
  "archimedes": {
   "hardware": "computer",
+  "libretro": {
+   "dats": [
+    "mame:hash/archimedes.xml"
+   ]
+  },
   "manufacturer": "Acorn Computers",
   "name": "Archimedes",
   "platforms": [
@@ -223,6 +251,11 @@
  },
  "astrocade": {
   "hardware": "console",
+  "libretro": {
+   "dats": [
+    "mame:hash/astrocde.xml"
+   ]
+  },
   "manufacturer": "Bally",
   "name": "Astrocade",
   "platforms": [
@@ -316,6 +349,13 @@
  },
  "atom": {
   "hardware": "computer",
+  "libretro": {
+   "dats": [
+    "mame:hash/atom_cass.xml",
+    "mame:hash/atom_flop.xml",
+    "mame:hash/atom_rom.xml"
+   ]
+  },
   "manufacturer": "Acorn Computers",
   "name": "Atom",
   "platforms": [
@@ -345,6 +385,13 @@
  },
  "bbcmicro": {
   "hardware": "computer",
+  "libretro": {
+   "dats": [
+    "mame:hash/bbcb_flop_orig.xml",
+    "mame:hash/bbcb_flop.xml",
+    "mame:hash/bbc_cass.xml"
+   ]
+  },
   "manufacturer": "Acorn Computers",
   "name": "BBC Micro",
   "platforms": [
@@ -381,6 +428,11 @@
  },
  "bk": {
   "hardware": "computer",
+  "libretro": {
+   "dats": [
+    "mame:hash/bk0010.xml"
+   ]
+  },
   "manufacturer": "Elektronika",
   "name": "Elektronika BK",
   "platforms": [
@@ -401,6 +453,12 @@
  },
  "c128": {
   "hardware": "computer",
+  "libretro": {
+   "dats": [
+    "mame:hash/c128_cart.xml",
+    "mame:hash/c128_flop.xml"
+   ]
+  },
   "manufacturer": "Commodore",
   "name": "Commodore 128",
   "platforms": [
@@ -443,6 +501,12 @@
  },
  "camplynx": {
   "hardware": "computer",
+  "libretro": {
+   "dats": [
+    "mame:hash/camplynx_cass.xml",
+    "mame:hash/camplynx_flop.xml"
+   ]
+  },
   "manufacturer": "Camputers",
   "name": "Camputers Lynx",
   "platforms": [
@@ -463,6 +527,11 @@
  },
  "cassettevision": {
   "hardware": "console",
+  "libretro": {
+   "dats": [
+    "metadat/tosec/Epoch - Cassette Vision.dat"
+   ]
+  },
   "manufacturer": "Epoch",
   "name": "Cassette Vision",
   "platforms": [
@@ -486,7 +555,9 @@
   "hardware": "arcade",
   "libretro": {
    "arcade": true,
-   "dats": [],
+   "dats": [
+    "mame:src/mame/cave/cv1k.cpp"
+   ],
    "thumbs": "MAME"
   },
   "manufacturer": "Sega",
@@ -540,6 +611,11 @@
  },
  "cgenie": {
   "hardware": "computer",
+  "libretro": {
+   "dats": [
+    "mame:hash/cgenie_cass.xml"
+   ]
+  },
   "manufacturer": "EACA",
   "name": "Colour Genie",
   "platforms": [
@@ -580,7 +656,9 @@
   "hardware": "arcade",
   "libretro": {
    "arcade": true,
-   "dats": [],
+   "dats": [
+    "mame:src/mame/sega/chihiro.cpp"
+   ],
    "thumbs": "MAME"
   },
   "manufacturer": "Sega & Microsoft",
@@ -594,6 +672,12 @@
  },
  "coco": {
   "hardware": "computer",
+  "libretro": {
+   "dats": [
+    "mame:hash/coco_cart.xml",
+    "mame:hash/coco_flop.xml"
+   ]
+  },
   "manufacturer": "Tandy Radio Shack",
   "name": "Color Computer",
   "platforms": [
@@ -673,6 +757,11 @@
  },
  "ctvboy": {
   "hardware": "console",
+  "libretro": {
+   "dats": [
+    "mame:hash/ctvboy.xml"
+   ]
+  },
   "manufacturer": "Gakken",
   "name": "Compact Vision TV Boy",
   "platforms": [
@@ -712,6 +801,11 @@
  "dice": {
   "arcade": true,
   "hardware": "arcade",
+  "libretro": {
+   "dats": [
+    "dat/DICE.dat"
+   ]
+  },
   "manufacturer": "Arcade",
   "name": "DICE",
   "platforms": [
@@ -749,6 +843,13 @@
  },
  "dragon64": {
   "hardware": "computer",
+  "libretro": {
+   "dats": [
+    "mame:hash/dragon_cart.xml",
+    "mame:hash/dragon_cass.xml",
+    "mame:hash/dragon_flop.xml"
+   ]
+  },
   "manufacturer": "Dragon Data",
   "name": "Dragon 64",
   "platforms": [
@@ -815,6 +916,13 @@
  },
  "electron": {
   "hardware": "computer",
+  "libretro": {
+   "dats": [
+    "mame:hash/electron_cart.xml",
+    "mame:hash/electron_cass.xml",
+    "mame:hash/electron_flop.xml"
+   ]
+  },
   "manufacturer": "Acorn Computers",
   "name": "Electron",
   "platforms": [
@@ -926,6 +1034,12 @@
  },
  "fm7": {
   "hardware": "computer",
+  "libretro": {
+   "dats": [
+    "mame:hash/fm7_cass.xml",
+    "mame:hash/fm7_disk.xml"
+   ]
+  },
   "manufacturer": "Fujitsu",
   "name": "FM-7",
   "platforms": [
@@ -965,7 +1079,10 @@
   "hardware": "arcade",
   "libretro": {
    "arcade": true,
-   "dats": [],
+   "dats": [
+    "mame:src/mame/gaelco/gaelco3d.cpp",
+    "mame:src/mame/gaelco/atvtrack.cpp"
+   ],
    "thumbs": "MAME"
   },
   "manufacturer": "Sega",
@@ -979,6 +1096,11 @@
  },
  "gamate": {
   "hardware": "portable",
+  "libretro": {
+   "dats": [
+    "mame:hash/gamate.xml"
+   ]
+  },
   "manufacturer": "Bitcorp",
   "name": "Gamate",
   "platforms": [
@@ -1054,6 +1176,11 @@
  },
  "gamepock": {
   "hardware": "portable",
+  "libretro": {
+   "dats": [
+    "mame:hash/gamepock.xml"
+   ]
+  },
   "manufacturer": "Epoch",
   "name": "Game Pocket Computer",
   "platforms": [
@@ -1092,7 +1219,9 @@
  "gb2players": {
   "hardware": "portable",
   "libretro": {
-   "dats": [],
+   "dats": [
+    "metadat/no-intro/Nintendo - Game Boy.dat"
+   ],
    "thumbs": "Nintendo - Game Boy"
   },
   "manufacturer": "Nintendo",
@@ -1140,7 +1269,9 @@
  "gbc2players": {
   "hardware": "portable",
   "libretro": {
-   "dats": [],
+   "dats": [
+    "metadat/no-intro/Nintendo - Game Boy Color.dat"
+   ],
    "thumbs": "Nintendo - Game Boy Color"
   },
   "manufacturer": "Nintendo",
@@ -1198,6 +1329,11 @@
  },
  "gx4000": {
   "hardware": "console",
+  "libretro": {
+   "dats": [
+    "metadat/tosec/Amstrad - GX4000.dat"
+   ]
+  },
   "manufacturer": "Amstrad",
   "name": "GX4000",
   "platforms": [
@@ -1231,7 +1367,9 @@
   "hardware": "arcade",
   "libretro": {
    "arcade": true,
-   "dats": [],
+   "dats": [
+    "mame:src/mame/sega/hikaru.cpp"
+   ],
    "thumbs": "MAME"
   },
   "manufacturer": "Sega",
@@ -1410,6 +1548,12 @@
  },
  "laser310": {
   "hardware": "computer",
+  "libretro": {
+   "dats": [
+    "mame:hash/vz_cass.xml",
+    "mame:hash/vz_snap.xml"
+   ]
+  },
   "manufacturer": "VTech",
   "name": "Laser 310",
   "platforms": [
@@ -1423,7 +1567,9 @@
   "hardware": "portable",
   "libretro": {
    "arcade": true,
-   "dats": [],
+   "dats": [
+    "dat/Handheld Electronic Game.dat"
+   ],
    "thumbs": "Handheld Electronic Game"
   },
   "manufacturer": "Various",
@@ -1478,6 +1624,14 @@
  "lindbergh": {
   "arcade": true,
   "hardware": "arcade",
+  "libretro": {
+   "arcade": true,
+   "dats": [
+    "mame:src/mame/sega/lindbergh.cpp",
+    "batocera:_info.txt"
+   ],
+   "thumbs": "MAME"
+  },
   "manufacturer": "Sega",
   "name": "Sega Lindbergh",
   "platforms": [
@@ -1554,6 +1708,12 @@
  },
  "macintosh": {
   "hardware": "computer",
+  "libretro": {
+   "dats": [
+    "mame:hash/mac_flop_orig.xml",
+    "mame:hash/mac_flop.xml"
+   ]
+  },
   "manufacturer": "Apple",
   "name": "Macintosh",
   "platforms": [
@@ -1599,6 +1759,11 @@
  },
  "mc10": {
   "hardware": "computer",
+  "libretro": {
+   "dats": [
+    "mame:hash/mc10.xml"
+   ]
+  },
   "manufacturer": "Tandy Radio Shack",
   "name": "MC-10",
   "platforms": [
@@ -1654,6 +1819,11 @@
  },
  "megaduck": {
   "hardware": "portable",
+  "libretro": {
+   "dats": [
+    "mame:hash/megaduck.xml"
+   ]
+  },
   "manufacturer": "Welback Holdings",
   "name": "Mega Duck / Cougar Boy",
   "platforms": [
@@ -1665,6 +1835,13 @@
  "model1": {
   "arcade": true,
   "hardware": "arcade",
+  "libretro": {
+   "arcade": true,
+   "dats": [
+    "mame:src/mame/sega/model1.cpp"
+   ],
+   "thumbs": "MAME"
+  },
   "manufacturer": "Sega",
   "name": "Model 1",
   "platforms": [
@@ -1679,7 +1856,9 @@
   "hardware": "arcade",
   "libretro": {
    "arcade": true,
-   "dats": [],
+   "dats": [
+    "mame:src/mame/sega/model2.cpp"
+   ],
    "thumbs": "MAME"
   },
   "manufacturer": "Sega",
@@ -1696,7 +1875,9 @@
   "hardware": "arcade",
   "libretro": {
    "arcade": true,
-   "dats": [],
+   "dats": [
+    "mame:src/mame/sega/model3.cpp"
+   ],
    "thumbs": "MAME"
   },
   "manufacturer": "Sega",
@@ -1774,6 +1955,12 @@
  },
  "msx2+": {
   "hardware": "computer",
+  "libretro": {
+   "dats": [
+    "mame:hash/msx2p_cart.xml",
+    "mame:hash/msx2p_flop.xml"
+   ]
+  },
   "manufacturer": "Microsoft",
   "name": "MSX2+",
   "platforms": [
@@ -1784,6 +1971,12 @@
  },
  "msxturbor": {
   "hardware": "computer",
+  "libretro": {
+   "dats": [
+    "mame:hash/msxr_cart.xml",
+    "mame:hash/msxr_flop.xml"
+   ]
+  },
   "manufacturer": "Microsoft",
   "name": "MSX Turbo-R",
   "platforms": [
@@ -1814,6 +2007,12 @@
  },
  "mz2000": {
   "hardware": "computer",
+  "libretro": {
+   "dats": [
+    "mame:hash/mz2000_cass.xml",
+    "mame:hash/mz2000_flop.xml"
+   ]
+  },
   "manufacturer": "Sharp",
   "name": "Sharp MZ-2000",
   "platforms": [
@@ -1824,6 +2023,11 @@
  },
  "mz2500": {
   "hardware": "computer",
+  "libretro": {
+   "dats": [
+    "mame:hash/mz2500_flop.xml"
+   ]
+  },
   "manufacturer": "Sharp",
   "name": "Sharp MZ-2500",
   "platforms": [
@@ -1834,6 +2038,11 @@
  },
  "mz700": {
   "hardware": "computer",
+  "libretro": {
+   "dats": [
+    "mame:hash/mz700_cass.xml"
+   ]
+  },
   "manufacturer": "Sharp",
   "name": "Sharp MZ-700",
   "platforms": [
@@ -1844,6 +2053,11 @@
  },
  "mz800": {
   "hardware": "computer",
+  "libretro": {
+   "dats": [
+    "mame:hash/mz800_cass.xml"
+   ]
+  },
   "manufacturer": "Sharp",
   "name": "Sharp MZ-800",
   "platforms": [
@@ -1854,6 +2068,11 @@
  },
  "mz80k": {
   "hardware": "computer",
+  "libretro": {
+   "dats": [
+    "mame:hash/mz80k_cass.xml"
+   ]
+  },
   "manufacturer": "Sharp",
   "name": "Sharp MZ-80K",
   "platforms": [
@@ -1925,7 +2144,9 @@
   "hardware": "arcade",
   "libretro": {
    "arcade": true,
-   "dats": [],
+   "dats": [
+    "mame:src/mame/namco/namcos22.cpp"
+   ],
    "thumbs": "MAME"
   },
   "manufacturer": "Namco",
@@ -1942,7 +2163,10 @@
   "hardware": "arcade",
   "libretro": {
    "arcade": true,
-   "dats": [],
+   "dats": [
+    "mame:src/mame/namco/namcops2.cpp",
+    "batocera:_info.txt"
+   ],
    "thumbs": "MAME"
   },
   "manufacturer": "Sony / Namco",
@@ -1972,8 +2196,10 @@
   "hardware": "arcade",
   "libretro": {
    "arcade": true,
-   "dats": [],
-   "thumbs": "Sega - Naomi"
+   "dats": [
+    "mame:src/mame/sega/naomi.cpp"
+   ],
+   "thumbs": "MAME"
   },
   "manufacturer": "Sega",
   "name": "Naomi",
@@ -1989,8 +2215,10 @@
   "hardware": "arcade",
   "libretro": {
    "arcade": true,
-   "dats": [],
-   "thumbs": "Sega - Naomi 2"
+   "dats": [
+    "mame:src/mame/sega/naomi.cpp"
+   ],
+   "thumbs": "MAME"
   },
   "manufacturer": "Sega",
   "name": "Naomi 2",
@@ -2173,6 +2401,11 @@
  },
  "oricatmos": {
   "hardware": "computer",
+  "libretro": {
+   "dats": [
+    "mame:hash/oric1_cass.xml"
+   ]
+  },
   "manufacturer": "Tangerine Computer Systems",
   "name": "Oric Atmos",
   "platforms": [
@@ -2183,6 +2416,12 @@
  },
  "pc60": {
   "hardware": "computer",
+  "libretro": {
+   "dats": [
+    "mame:hash/pc6001_cart.xml",
+    "mame:hash/pc6001_cass.xml"
+   ]
+  },
   "manufacturer": "NEC",
   "name": "PC-6000",
   "platforms": [
@@ -2193,6 +2432,12 @@
  },
  "pc80": {
   "hardware": "computer",
+  "libretro": {
+   "dats": [
+    "mame:hash/pc8001_flop.xml",
+    "mame:hash/pc8001mk2_flop.xml"
+   ]
+  },
   "manufacturer": "NEC",
   "name": "PC-8001",
   "platforms": [
@@ -2203,6 +2448,11 @@
  },
  "pc88": {
   "hardware": "computer",
+  "libretro": {
+   "dats": [
+    "metadat/tosec/NEC - PC-88.dat"
+   ]
+  },
   "manufacturer": "NEC",
   "name": "PC-8800",
   "platforms": [
@@ -2278,6 +2528,11 @@
  },
  "pcw": {
   "hardware": "computer",
+  "libretro": {
+   "dats": [
+    "mame:hash/pcw.xml"
+   ]
+  },
   "manufacturer": "Amstrad",
   "name": "Amstrad PCW",
   "platforms": [
@@ -2288,6 +2543,11 @@
  },
  "pdp1": {
   "hardware": "computer",
+  "libretro": {
+   "dats": [
+    "mame:hash/pdp1_ptp.xml"
+   ]
+  },
   "manufacturer": "Digital Equipment Corporation",
   "name": "PDP-1",
   "platforms": [
@@ -2298,6 +2558,11 @@
  },
  "pet": {
   "hardware": "computer",
+  "libretro": {
+   "dats": [
+    "metadat/tosec/Commodore - PET.dat"
+   ]
+  },
   "manufacturer": "Commodore",
   "name": "Commodore PET",
   "platforms": [
@@ -2493,6 +2758,11 @@
  },
  "pv2000": {
   "hardware": "console",
+  "libretro": {
+   "dats": [
+    "mame:hash/pv2000.xml"
+   ]
+  },
   "manufacturer": "Casio",
   "name": "PV-2000",
   "platforms": [
@@ -2613,6 +2883,12 @@
  },
  "rx78": {
   "hardware": "computer",
+  "libretro": {
+   "dats": [
+    "mame:hash/rx78_cart.xml",
+    "mame:hash/rx78_cass.xml"
+   ]
+  },
   "manufacturer": "Bandai",
   "name": "RX-78",
   "platforms": [
@@ -2623,6 +2899,12 @@
  },
  "samcoupe": {
   "hardware": "computer",
+  "libretro": {
+   "dats": [
+    "mame:hash/samcoupe_cass.xml",
+    "mame:hash/samcoupe_flop.xml"
+   ]
+  },
   "manufacturer": "Miles Gordon Technology",
   "name": "SAM Coupé",
   "platforms": [
@@ -2666,6 +2948,12 @@
  },
  "sc3000": {
   "hardware": "computer",
+  "libretro": {
+   "dats": [
+    "mame:hash/sc3000_cart.xml",
+    "mame:hash/sc3000_cass.xml"
+   ]
+  },
   "manufacturer": "Sega",
   "name": "SC-3000",
   "platforms": [
@@ -2736,6 +3024,11 @@
  },
  "segaai": {
   "hardware": "computer",
+  "libretro": {
+   "dats": [
+    "mame:hash/segaai.xml"
+   ]
+  },
   "manufacturer": "Sega",
   "name": "Sega AI Computer",
   "platforms": [
@@ -2833,6 +3126,11 @@
  },
  "socrates": {
   "hardware": "console",
+  "libretro": {
+   "dats": [
+    "mame:hash/socrates.xml"
+   ]
+  },
   "manufacturer": "VTech",
   "name": "Socrates",
   "platforms": [
@@ -2883,6 +3181,11 @@
  },
  "spectravideo": {
   "hardware": "computer",
+  "libretro": {
+   "dats": [
+    "metadat/tosec/Spectravideo - SVI-318 - SVI-328.dat"
+   ]
+  },
   "manufacturer": "Spectravideo",
   "name": "Spectravideo SV-328",
   "platforms": [
@@ -2978,6 +3281,11 @@
  },
  "sv8000": {
   "hardware": "console",
+  "libretro": {
+   "dats": [
+    "mame:hash/sv8000.xml"
+   ]
+  },
   "manufacturer": "Bandai",
   "name": "Super Vision 8000",
   "platforms": [
@@ -2991,7 +3299,9 @@
   "hardware": "arcade",
   "libretro": {
    "arcade": true,
-   "dats": [],
+   "dats": [
+    "mame:src/mame/sega/segasp.cpp"
+   ],
    "thumbs": "MAME"
   },
   "manufacturer": "Sega",
@@ -3061,6 +3371,11 @@
  },
  "thomson": {
   "hardware": "computer",
+  "libretro": {
+   "dats": [
+    "metadat/tosec/Thomson - MOTO.dat"
+   ]
+  },
   "manufacturer": "Thomson",
   "name": "Thomson - MO/TO (Theodore)",
   "platforms": [
@@ -3071,6 +3386,11 @@
  },
  "ti99": {
   "hardware": "computer",
+  "libretro": {
+   "dats": [
+    "mame:hash/ti99_cart.xml"
+   ]
+  },
   "manufacturer": "Texas Instruments",
   "name": "TI-99",
   "platforms": [
@@ -3110,7 +3430,9 @@
   "hardware": "arcade",
   "libretro": {
    "arcade": true,
-   "dats": [],
+   "dats": [
+    "mame:src/mame/sega/triforce.cpp"
+   ],
    "thumbs": "MAME"
   },
   "manufacturer": "Namco, Sega, Nintendo",
@@ -3124,6 +3446,12 @@
  },
  "trs80": {
   "hardware": "computer",
+  "libretro": {
+   "dats": [
+    "mame:hash/trs80_cass.xml",
+    "mame:hash/trs80_flop.xml"
+   ]
+  },
   "manufacturer": "Tandy Radio Shack",
   "name": "TRS-80",
   "platforms": [
@@ -3134,6 +3462,11 @@
  },
  "tutor": {
   "hardware": "computer",
+  "libretro": {
+   "dats": [
+    "mame:hash/tutor.xml"
+   ]
+  },
   "manufacturer": "Tomy",
   "name": "Tutor",
   "platforms": [
@@ -3323,6 +3656,11 @@
  },
  "vis": {
   "hardware": "computer",
+  "libretro": {
+   "dats": [
+    "mame:hash/vis.xml"
+   ]
+  },
   "manufacturer": "Tandy / Memorex",
   "name": "Tandy Video Information System",
   "platforms": [
@@ -3525,6 +3863,11 @@
  },
  "xegs": {
   "hardware": "computer",
+  "libretro": {
+   "dats": [
+    "mame:hash/xegs.xml"
+   ]
+  },
   "manufacturer": "Atari",
   "name": "Atari XE Game System",
   "platforms": [
