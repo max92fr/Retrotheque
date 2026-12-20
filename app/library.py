@@ -9,7 +9,7 @@ import threading
 import time
 import xml.etree.ElementTree as ET
 from collections import defaultdict
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import ThreadPoolExecutor, wait
 from pathlib import Path
 
 from . import arcade, config, dats, launchbox, media, remote, translate, trash
@@ -92,6 +92,7 @@ def _overview_row(path: Path) -> dict:
     if g.get("exact_files") is not None:
         n = g.pop("exact_files")
     return {"id": path.name, "name": info["name"], "manufacturer": info.get("manufacturer", ""),
+            "group": info.get("group", ""),
             "year": info.get("year"), "hardware": info.get("hardware", ""), "known": info["known"],
             "files": n, "gamelist": g, "dat": dats.dat_status(info)["available"],
             "arcade": bool(info.get("arcade")), "completion": comp}
@@ -102,7 +103,7 @@ def _exact(sid: str, n: int, g: dict):
     rapide, qui ne voit pas les entrées en double). Corrige `g` en place."""
     comp = _completion(sid)
     st = (comp or {}).get("stats")
-    if st and g.get("exists") and comp.get("mtime") == g.get("mtime"):
+    if st and (st["files"] or not n) and g.get("exists") and comp.get("mtime") == g.get("mtime"):
         g.update(games=st["in_gamelist"], desc=st["with_desc"], images=st["with_image"], exact_files=st["files"])
     return comp if comp and comp.get("total") else None
 
@@ -122,11 +123,24 @@ def _refresh_overview(root: Path):
             r = _overview_row(p)
             _ov_state["done"] += 1
             return r
-        with ThreadPoolExecutor(max_workers=16) as ex:
-            rows = list(ex.map(one, dirs))
+        ex = ThreadPoolExecutor(max_workers=16)
+        futs = [ex.submit(one, p) for p in dirs]
+        wait(futs, timeout=45)
+        old = {r["id"]: r for r in (_overview["rows"] or [])}
+        late = set()
+        for p, f in zip(dirs, futs):
+            if f.done():
+                rows.append(f.result())
+            else:  # dossier qui ne répond pas : derniers chiffres connus, relu à la prochaine analyse
+                late.add(p.name)
+                if p.name in old:
+                    rows.append(old[p.name])
+        ex.shutdown(wait=False, cancel_futures=True)
         with _ov_lock:
             _overview.update(t=time.time(), rows=rows)
             _dirty.clear()
+        if late:
+            print("Dossiers trop lents, chiffres précédents conservés :", ", ".join(sorted(late)))
         try:
             OV_FILE.parent.mkdir(parents=True, exist_ok=True)
             OV_FILE.write_text(json.dumps({"root": str(root), "t": time.time(), "rows": rows}), encoding="utf-8")

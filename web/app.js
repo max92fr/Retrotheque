@@ -50,13 +50,13 @@ const fmtDate = (d) => (d && /^\d{8}/.test(d) ? (d.slice(4, 8) === "0101" ? d.sl
 
 const REGION_LABELS = { fr: "FR", eu: "EU", wor: "Monde", us: "US", jp: "JP", de: "DE", sp: "ES", it: "IT", uk: "UK", kr: "KR", br: "BR", au: "AU", asi: "Asie", nl: "NL", se: "SE", ca: "CA", cn: "CN", tw: "TW", ru: "RU", pt: "PT", hk: "HK", ss: "SS" };
 const FIELD_LABELS = { name: "Nom", desc: "Description", releasedate: "Date de sortie", developer: "Développeur", publisher: "Éditeur", genre: "Genre", players: "Joueurs", rating: "Note", family: "Série", region: "Région", lang: "Langue" };
-const SHORT = { nes: "NES", snes: "SNES", n64: "N64", gb: "GB", gbc: "GBC", gba: "GBA", nds: "DS", "3ds": "3DS", megadrive: "MD", mastersystem: "SMS", gamegear: "GG", sega32x: "32X", segacd: "MCD", saturn: "SAT", dreamcast: "DC", psx: "PS1", ps2: "PS2", ps3: "PS3", psp: "PSP", psvita: "VITA", pcengine: "PCE", pcenginecd: "PCD", neogeo: "NEO", mame: "MAME", fbneo: "FBN", amiga500: "A500", amiga1200: "1200", atarist: "ST", amstradcpc: "CPC", c64: "C64", gamecube: "GC", wii: "Wii", wiiu: "WiiU", switch: "NSW", xbox: "XB", xbox360: "360", zxspectrum: "ZX", msx1: "MSX", msx2: "MSX2", atari2600: "2600", atari7800: "7800", atari5200: "5200", lynx: "LYNX", jaguar: "JAG", naomi: "NAO", atomiswave: "AW", gameandwatch: "G&W", windows: "WIN", dos: "DOS", scummvm: "SCVM", ports: "PORT", "3do": "3DO", colecovision: "COL", intellivision: "INTV", vectrex: "VEC", wswan: "WS", wswanc: "WSC", ngp: "NGP", ngpc: "NGPC", virtualboy: "VB", fds: "FDS", model2: "M2", model3: "M3", cdi: "CD-i", pcfx: "PCFX", x68000: "X68K", steam: "STM" };
+const SHORT = { nes: "NES", snes: "SNES", n64: "N64", gb: "GB", gbc: "GBC", gba: "GBA", nds: "DS", "3ds": "3DS", megadrive: "MD", mastersystem: "SMS", gamegear: "GG", sega32x: "32X", segacd: "MCD", megacd: "MCD", saturn: "SAT", dreamcast: "DC", psx: "PS1", ps2: "PS2", ps3: "PS3", psp: "PSP", psvita: "VITA", pcengine: "PCE", pcenginecd: "PCD", neogeo: "NEO", mame: "MAME", fbneo: "FBN", amiga500: "A500", amiga1200: "1200", atarist: "ST", amstradcpc: "CPC", c64: "C64", gamecube: "GC", wii: "Wii", wiiu: "WiiU", switch: "NSW", xbox: "XB", xbox360: "360", zxspectrum: "ZX", msx1: "MSX", msx2: "MSX2", atari2600: "2600", atari7800: "7800", atari5200: "5200", lynx: "LYNX", jaguar: "JAG", naomi: "NAO", atomiswave: "AW", gameandwatch: "G&W", windows: "WIN", dos: "DOS", scummvm: "SCVM", ports: "PORT", "3do": "3DO", colecovision: "COL", intellivision: "INTV", vectrex: "VEC", wswan: "WS", wswanc: "WSC", ngp: "NGP", ngpc: "NGPC", virtualboy: "VB", fds: "FDS", model2: "M2", model3: "M3", cdi: "CD-i", pcfx: "PCFX", x68000: "X68K", steam: "STM" };
 
 function hue(str) { let x = 0; for (const c of str || "") x = (x * 31 + c.charCodeAt(0)) >>> 0; return x % 360; }
 function sysLogo(sys, titled = false) {  // titled : le nom est déjà écrit à côté
   const dark = document.documentElement.dataset.theme === "dark";
   const box = h("div", { class: "sys-logo" });
-  const im = h("img", { alt: sys.name, src: `/syslogo/${encodeURIComponent(sys.id)}${dark ? "?v=w" : ""}` });
+  const im = h("img", { alt: sys.name, src: `/syslogo/${encodeURIComponent(sys.id)}?r=2${dark ? "&v=w" : ""}` });
   im.onerror = () => { if (titled) box.remove(); else box.replaceWith(h("h3", {}, sys.name)); };
   box.append(im);
   return box;
@@ -125,23 +125,31 @@ applyTheme(localStorage.getItem("rt.theme") || (matchMedia("(prefers-color-schem
 $("#btnTheme").onclick = () => applyTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark");
 
 // ============================================================== systèmes (barre latérale)
-async function loadSystems(refresh = false) {
+let systemsSig = "";
+async function loadSystems(refresh = false, quiet = refresh) {  // quiet : ne redessine que si les données ont changé
   try {
     const d = await api("/api/systems" + (refresh ? "?refresh=1" : ""));
+    const sig = JSON.stringify(d.systems), redraw = !quiet || sig !== systemsSig;
+    systemsSig = sig;
     S.systems = d.systems;
-    renderSidebar();
+    if (redraw) renderSidebar();
     const foot = $("#sideFoot");
     if (d.refreshing) {
       foot.innerHTML = "";
       foot.append(h("div", {}, `Analyse des dossiers… ${d.total ? `${d.done}/${d.total}` : ""}`),
         h("div", { class: "progress" + (d.total ? "" : " indet") }, h("i", { style: { width: pct(d.done, d.total) + "%" } })));
-      setTimeout(() => loadSystems(), 1500);
+      clearTimeout(loadSystems.timer);
+      loadSystems.timer = setTimeout(() => loadSystems(false, true), 1500);
     } else {
       const withGames = S.systems.filter((s) => s.files > 0).length;
       foot.replaceChildren(h("span", {}, `${plural(S.systems.length, "dossier")} · ${withGames} avec jeux`),
         h("button", { class: "btn ghost sm", style: { float: "right", height: "22px", marginTop: "-2px" }, title: "Réanalyser tous les dossiers", onclick: () => loadSystems(true) }, icon("refresh")));
     }
-    if (!S.sid && route().name === "home") renderHome();
+    if (redraw && !S.sid && route().name === "home") {
+      const main = $("#main"), top = main.scrollTop;
+      renderHome();
+      if (top) { $(".page", main)?.classList.remove("fade-in"); main.scrollTop = top; }
+    }
   } catch (e) { fail(e); }
 }
 
@@ -150,7 +158,7 @@ function sysTodo(s) { return s.files > 0 && (!s.gamelist.exists || s.gamelist.ga
 function renderSidebar() {
   const list = $("#systemList");
   const q = S.query.toLowerCase();
-  let items = S.systems.filter((s) => !q || s.name.toLowerCase().includes(q) || s.id.includes(q) || (s.manufacturer || "").toLowerCase().includes(q));
+  let items = S.systems.filter((s) => !q || s.name.toLowerCase().includes(q) || s.id.includes(q) || `${s.manufacturer || ""} ${s.group || ""}`.toLowerCase().includes(q));
   const hidden = new Set(S.config?.hidden_systems || []);
   if (S.sysFilter === "hidden") items = items.filter((s) => hidden.has(s.id));
   else items = items.filter((s) => !hidden.has(s.id));
@@ -159,7 +167,7 @@ function renderSidebar() {
   const hc = $("#hiddenChip");
   if (hc) { hc.hidden = !hidden.size && S.sysFilter !== "hidden"; hc.lastChild.textContent = String(hidden.size); }
   const groups = {};
-  for (const s of items) (groups[s.manufacturer || "Autres"] ||= []).push(s);
+  for (const s of items) (groups[s.group || s.manufacturer || "Autres"] ||= []).push(s);
   const frag = document.createDocumentFragment();
   const names = Object.keys(groups).sort((a, b) => groups[b].reduce((x, s) => x + s.files, 0) - groups[a].reduce((x, s) => x + s.files, 0) || a.localeCompare(b));
   for (const g of names) {
@@ -322,7 +330,7 @@ async function renderSystem() {
   const d = S.sys, st = d.stats, sys = d.system;
   const page = h("div", { class: "page fade-in" });
   page.append(h("div", { class: "hero" },
-    h("div", {}, h("div", { class: "kicker" }, sysBadge(sys), [sys.manufacturer, sys.year, sys.hardware && { console: "Console", portable: "Portable", computer: "Ordinateur", arcade: "Arcade", port: "Port" }[sys.hardware]].filter(Boolean).join(" · ")),
+    h("div", {}, h("div", { class: "kicker" }, sysBadge(sys), [sys.manufacturer, sys.year, sys.hardware && { console: "Console", portable: "Portable", computer: "Ordinateur", arcade: "Arcade", port: "Port", pinball: "Flipper" }[sys.hardware]].filter(Boolean).join(" · ")),
       sysLogo(sys, true), h("h1", {}, sys.name), h("div", { class: "path" }, sys.dir)),
     h("div", { class: "hero-actions" },
       h("button", { class: "btn ghost", title: "Ne plus afficher ce système dans Retrothèque (réversible : filtre « Masqués » de la barre latérale)",

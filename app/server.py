@@ -321,6 +321,7 @@ def system_logo(sid: str, white: bool) -> Path | None:
     if key in _logo_cache:
         return _logo_cache[key]
     found = None
+    sid = {"segacd": "megacd"}.get(sid, sid)  # logo européen
     local = WEB_DIR / "logos"  # copie propre à Retrothèque, prioritaire
     for n in ([f"{sid}-w"] if white else []) + [sid]:
         for ext in (".svg", ".png"):
@@ -741,7 +742,7 @@ class Handler(BaseHTTPRequestHandler):
                 p = system_logo(sid, q.get("v") == "w")
                 if not p:
                     return self._send(404, b"", "text/plain")
-                return self._file(p)
+                return self._file(p, cache=False)
             if path.startswith("/deco/"):
                 _, _, rest = path.partition("/deco/")
                 sid, _, name = rest.partition("/")
@@ -779,7 +780,13 @@ class Handler(BaseHTTPRequestHandler):
                 return None
 
 
+class Server(ThreadingHTTPServer):
+    # Sous Windows, cette option laisserait plusieurs Retrothèque partager le même port : l'ancienne
+    # continuerait de répondre après une mise à jour.
+    allow_reuse_address = os.name != "nt"
+
+
 def serve(port: int) -> ThreadingHTTPServer:
-    srv = ThreadingHTTPServer(("127.0.0.1", port), Handler)
+    srv = Server(("127.0.0.1", port), Handler)
     srv.daemon_threads = True
     return srv

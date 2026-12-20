@@ -14,7 +14,20 @@ ALIASES = {
     "ps1": "psx", "playstation": "psx", "arcade": "mame", "fba": "fbneo", "md": "megadrive",
     "sms": "mastersystem", "gg": "gamegear", "32x": "sega32x", "dc": "dreamcast", "amiga": "amiga500",
     "cpc": "amstradcpc", "zx": "zxspectrum", "spectrum": "zxspectrum", "a2600": "atari2600",
+    "segacd": "megacd", "astrocde": "astrocade", "bbc": "bbcmicro", "o2em": "odyssey2",
 }
+
+# Systèmes absents de la liste de Batocera, et noms propres à certains dossiers
+EXTRA_SYSTEMS = {
+    "fpinball": {"name": "Future Pinball", "manufacturer": "Chris Leathley", "year": 2005, "hardware": "pinball",
+                 "platforms": [], "ss_id": None},
+    "switch": {"name": "Nintendo Switch", "manufacturer": "Nintendo", "year": 2017, "hardware": "console",
+               "platforms": ["switch"], "ss_id": 225,
+               "libretro": {"dats": ["dat/Nintendo - Nintendo Switch.dat"], "thumbs": "Nintendo - Nintendo Switch"}},
+}
+FOLDER_NAMES = {"segacd": "Mega-CD", "megacd": "Mega-CD", "nes": "NES", "snes": "Super NES", "switch": "Switch"}
+# Rubrique de la barre latérale, à la place du constructeur
+GROUPS = {"pinball": "Flippers"}
 
 # Extensions génériques si _info.txt est absent
 GENERIC_EXT = {".zip", ".7z", ".chd", ".iso", ".cue", ".m3u", ".bin", ".rvz", ".gdi", ".cdi", ".pbp",
@@ -41,7 +54,8 @@ SYSTEM_EXT = {
 }
 
 # Fichiers et dossiers jamais considérés comme des jeux
-IGNORED_FILES = {"gamelist.xml", "gamelist.xml.old", "_info.txt", "desktop.ini", "thumbs.db"}
+IGNORED_FILES = {"gamelist.xml", "gamelist.xml.old", "_info.txt", "desktop.ini", "thumbs.db",
+                 "steam.steam"}  # lanceur créé par Batocera, pas un jeu
 MEDIA_DIRS = {"images", "videos", "manuals", "magazines", "maps", "media", "downloaded_images",
               "downloaded_videos", "downloaded_media", "snap", "snaps", "wheel", "box", "boxart",
               "marquees", "screenshots", "titles", "fanart", "covers", "bezels", "mixes", "screenshot",
@@ -52,7 +66,7 @@ MEDIA_DIRS = {"images", "videos", "manuals", "magazines", "maps", "media", "down
 
 @lru_cache(maxsize=1)
 def systems() -> dict:
-    return json.loads((DATA_DIR / "systems.json").read_text(encoding="utf-8"))
+    return {**EXTRA_SYSTEMS, **json.loads((DATA_DIR / "systems.json").read_text(encoding="utf-8"))}
 
 
 def system_info(folder: str) -> dict:
@@ -65,6 +79,8 @@ def system_info(folder: str) -> dict:
         info["id"] = folder
         info["catalog_id"] = sid
         info["known"] = True
+        info["name"] = FOLDER_NAMES.get(key, info["name"])
+        info["group"] = GROUPS.get(info.get("hardware")) or info.get("manufacturer", "")
         return info
     return {"id": folder, "catalog_id": None, "known": False, "name": folder, "manufacturer": "",
             "year": None, "hardware": "", "platforms": [], "ss_id": None}
@@ -88,7 +104,7 @@ def read_extensions(system_dir: Path, info: dict) -> set[str]:
             if exts:
                 return exts
         if m:
-            exts = {e.strip().lower() for e in m.group(1).split() if e.strip().startswith(".")}
+            exts = {e.strip().lower() for e in re.split(r"[\s,;]+", m.group(1)) if e.strip().startswith(".")}
             if exts:
                 return exts
     except OSError:
