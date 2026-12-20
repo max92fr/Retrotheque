@@ -4,6 +4,19 @@ Gestionnaire moderne de **gamelists et de médias pour Batocera** : voir d'un co
 
 > Interface en français. Aucun jeu ni BIOS n'est fourni ou téléchargé : Retrothèque gère les fichiers que vous possédez. Projet indépendant, non affilié à Batocera ni aux sources citées.
 
+![Tableau de bord : tous les systèmes et leur avancement](docs/captures/tableau.jpg)
+
+| Collection d'un système | Fiche d'un jeu |
+|---|---|
+| ![Collection Super Nintendo en grille](docs/captures/collection.jpg) | ![Fiche de Super Metroid](docs/captures/fiche.jpg) |
+
+<details>
+<summary>Voir aussi : la liste des jeux manquants</summary>
+
+![Jeux manquants, filtrables par région](docs/captures/manquants.jpg)
+
+</details>
+
 ---
 
 ## Démarrage
