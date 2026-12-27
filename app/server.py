@@ -73,6 +73,13 @@ def api_backups(h, q, body, sid):
     return {"backups": gamelist.list_backups(library.system_dir(sid))}
 
 
+@route("POST", "/api/system/(?P<sid>[^/]+)/boxmode")
+def api_boxmode(h, q, body, sid):
+    if body.get("mode") not in ("2d", "3d"):
+        raise ApiError(400, "Mode inconnu")
+    return library.set_box_mode(sid, body["mode"])
+
+
 @route("POST", "/api/system/(?P<sid>[^/]+)/restore")
 def api_restore(h, q, body, sid):
     gamelist.restore_backup(library.system_dir(sid), body["file"])

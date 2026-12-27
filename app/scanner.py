@@ -10,7 +10,7 @@ import zlib
 from dataclasses import dataclass, field
 from pathlib import Path
 
-from .catalog import IGNORED_FILES, MEDIA_DIRS, read_extensions
+from .catalog import ADDON_DIRS, IGNORED_FILES, MEDIA_DIRS, read_extensions
 from .util import CACHE_DIR
 
 MAX_HASH_SIZE = 64 * 1024 * 1024  # au-delà : identification par nom uniquement
@@ -70,7 +70,7 @@ def scan_system(system_dir: Path, info: dict) -> list[RomFile]:
             if name.startswith(".") or low in IGNORED_FILES or low.startswith("_info"):
                 continue
             if e.is_dir(follow_symlinks=False):
-                if low in MEDIA_DIRS:
+                if low in MEDIA_DIRS or low in ADDON_DIRS:
                     continue
                 ext = os.path.splitext(low)[1]
                 if ext and ext in exts:  # dossier-jeu (ex. Jeu.ps3, Jeu.pc, Jeu.wine)
@@ -119,7 +119,7 @@ def quick_count(system_dir: Path, info: dict) -> int:
                 continue
             ext = os.path.splitext(low)[1]
             if e.is_dir(follow_symlinks=False):
-                if low in MEDIA_DIRS:
+                if low in MEDIA_DIRS or low in ADDON_DIRS:
                     continue
                 if ext and ext in exts:
                     n += 1

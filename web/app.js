@@ -334,11 +334,12 @@ async function renderSystem() {
   const d = S.sys, st = d.stats, sys = d.system;
   const page = h("div", { class: "page fade-in" });
   page.append(h("div", { class: "hero" },
-    h("div", {}, h("div", { class: "kicker" }, sysBadge(sys), [sys.manufacturer, sys.year, sys.hardware && { console: "Console", portable: "Portable", computer: "Ordinateur", arcade: "Arcade", port: "Port", pinball: "Flipper" }[sys.hardware]].filter(Boolean).join(" · ")),
+    h("div", {}, h("div", { class: "kicker" }, sysBadge(sys), h("span", { class: "kname" }, sys.name), [sys.manufacturer, sys.year, sys.hardware && { console: "Console", portable: "Portable", computer: "Ordinateur", arcade: "Arcade", port: "Port", pinball: "Flipper" }[sys.hardware]].filter(Boolean).join(" · ")),
       sysLogo(sys, true), h("h1", {}, sys.name), h("div", { class: "path" }, sys.dir)),
     h("div", { class: "hero-actions" },
       h("button", { class: "btn ghost", title: "Ne plus afficher ce système dans Retrothèque (réversible : filtre « Masqués » de la barre latérale)",
         onclick: () => toggleHiddenSystem(sys.id) }, icon("eye-off"), (S.config?.hidden_systems || []).includes(sys.id) ? "Réafficher" : "Masquer"),
+      boxModeSwitch(),
       h("button", { class: "btn", title: "Relire le dossier", onclick: (e) => withLoading(e.currentTarget, async () => { await loadSystem(true); renderSystem(); }) }, icon("refresh"), "Actualiser"),
       st.hashable > st.hashed ? h("button", { class: "btn", title: "Calculer les empreintes CRC pour une identification exacte", onclick: () => startJob("hash") }, icon("finger"), "Identifier") : null,
       st.desc_foreign ? h("button", { class: "btn", title: "Traduire en français les descriptions rédigées dans une autre langue", onclick: () => translateSystem() }, icon("text"), `Traduire (${fmt(st.desc_foreign)})`) : null,
@@ -379,6 +380,26 @@ async function renderSystem() {
 }
 function go(tab) { location.hash = `#/s/${encodeURIComponent(S.sid)}${tab === "collection" ? "" : "/" + tab}`; }
 function setFilter(f) { S.filter = f; if (S.tab !== "collection") go("collection"); else renderCollection($("#tabBody")); }
+
+// Jaquettes 2D ou boîtes 3D : écrit dans la gamelist, donc Batocera affiche la même chose
+function boxModeSwitch() {
+  const games = S.sys.games.filter((g) => g.exists && g.in_gamelist);
+  const on3d = games.filter((g) => g.media.boxart).length, avail = games.filter((g) => g.media.boxart || g.linkable?.boxart).length;
+  if (!avail) return null;
+  const mode = on3d * 2 >= games.length ? "3d" : "2d";
+  const set = async (m, btn) => {
+    if (m === mode && (m === "2d" ? !on3d : on3d === avail)) return;
+    await withLoading(btn, async () => {
+      const r = await api(`/api/system/${encodeURIComponent(S.sid)}/boxmode`, { mode: m });
+      toast(m === "2d" ? "Jaquettes 2D affichées (boîtes 3D conservées dans le dossier)"
+        : `Boîtes 3D affichées${r.missing ? ` — ${fmt(r.missing)} jeu(x) sans boîte 3D : « Remplacer en masse » → Boîte 3D` : ""}`, "ok", 6000);
+      await loadSystem(true); renderSystem();
+    });
+  };
+  return h("div", { class: "seg", title: "Couverture affichée ici et dans Batocera (modifie la gamelist ; aucun fichier supprimé)" },
+    h("button", { class: mode === "2d" ? "on" : "", onclick: (e) => set("2d", e.currentTarget) }, "2D"),
+    h("button", { class: mode === "3d" ? "on" : "", onclick: (e) => set("3d", e.currentTarget) }, "3D"));
+}
 
 async function toggleHiddenSystem(sid) {
   const cur = new Set(S.config?.hidden_systems || []);
@@ -1098,12 +1119,14 @@ function openPalette(initial = "") {
   const draw = () => {
     const items = flat();
     sel = Math.min(sel, Math.max(0, items.length - 1));
-    list.replaceChildren(...items.map((it, i) => h("div", { class: "miss", style: { cursor: "pointer", marginBottom: "4px", borderColor: i === sel ? "var(--accent)" : null }, onclick: () => go(it), onmouseenter: () => { sel = i; draw(); } },
+    list.replaceChildren(...[...items.map((it, i) => h("div", { class: "miss", style: { cursor: "pointer", marginBottom: "4px", borderColor: i === sel ? "var(--accent)" : null }, onclick: () => go(it), onmouseenter: () => { sel = i; paint(); } },
       it.type === "sys" ? h("span", { class: "badge acc" }, "système") : h("div", { class: "thumb", style: { width: "34px", height: "34px", borderRadius: "7px", overflow: "hidden", background: "var(--placeholder)", flex: "none" } }, it.thumb ? imgEl(mediaUrl(it.system, it.thumb), "ok") : null),
       h("div", { style: { minWidth: 0, flex: 1 } }, h("div", { class: "t" }, it.name), h("div", { class: "s" }, it.type === "sys" ? it.id : [it.year, it.file].filter(Boolean).join(" · "))),
       it.type === "game" ? h("span", { class: "badge" }, it.system) : null)),
-    results.total > results.games.length ? h("div", { class: "muted", style: { padding: "6px" } }, `… ${fmt(results.total - results.games.length)} autres résultats, précisez la recherche`) : null);
+    results.total > results.games.length ? h("div", { class: "muted", style: { padding: "6px" } }, `… ${fmt(results.total - results.games.length)} autres résultats, précisez la recherche`) : null].filter(Boolean));
   };
+  // Survol / flèches : on change seulement la bordure (reconstruire la liste ferait perdre le clic en cours)
+  const paint = () => [...list.children].forEach((el, i) => { if (el.classList.contains("miss")) el.style.borderColor = i === sel ? "var(--accent)" : ""; });
   const run = debounce(async () => {
     const my = ++seq;
     if (!input.value.trim()) { results = { games: [], systems: [] }; draw(); return; }
@@ -1112,8 +1135,8 @@ function openPalette(initial = "") {
   input.oninput = run;
   input.onkeydown = (e) => {
     const items = flat();
-    if (e.key === "ArrowDown") { sel = Math.min(sel + 1, items.length - 1); draw(); e.preventDefault(); }
-    else if (e.key === "ArrowUp") { sel = Math.max(sel - 1, 0); draw(); e.preventDefault(); }
+    if (e.key === "ArrowDown") { sel = Math.min(sel + 1, items.length - 1); paint(); list.children[sel]?.scrollIntoView({ block: "nearest" }); e.preventDefault(); }
+    else if (e.key === "ArrowUp") { sel = Math.max(sel - 1, 0); paint(); list.children[sel]?.scrollIntoView({ block: "nearest" }); e.preventDefault(); }
     else if (e.key === "Enter" && items[sel]) go(items[sel]);
     else if (e.key === "Escape") close();
   };
@@ -1970,6 +1993,7 @@ async function refreshState() {
 
 // ------------------------------------------------------------- aperçu en grand au survol (images du scraper)
 (() => {
+  const PEEK = ".opt.img .ph img, .media-grid img";  // propositions des sources, médias de la fiche
   let box = null, cur = null;
   const hide = () => { cur = null; if (box) box.hidden = true; };
   // l'image survolée peut être retirée de la page (clic, validation) sans événement « mouseout »
@@ -1978,7 +2002,7 @@ async function refreshState() {
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") hide(); }, true);
   window.addEventListener("blur", hide);
   document.addEventListener("mouseover", (e) => {
-    const img = e.target.closest?.(".opt.img .ph img");
+    const img = e.target.closest?.(PEEK);
     if (!img) return hide();
     cur = img;
     if (!box) {
@@ -2004,6 +2028,6 @@ async function refreshState() {
     box.style.top = Math.max(12, Math.min(rc.top - 40, innerHeight * 0.3)) + "px";
     box.hidden = false;
   });
-  document.addEventListener("mouseout", (e) => { if (e.target.closest?.(".opt.img .ph img")) hide(); });
+  document.addEventListener("mouseout", (e) => { if (e.target.closest?.(PEEK)) hide(); });
   document.addEventListener("scroll", hide, true);
 })();

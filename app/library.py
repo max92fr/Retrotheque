@@ -13,7 +13,7 @@ from concurrent.futures import ThreadPoolExecutor, wait
 from pathlib import Path
 
 from . import arcade, config, dats, launchbox, media, remote, translate, trash
-from .catalog import system_info
+from .catalog import ADDON_DIRS, system_info
 from .config import MEDIA_TAGS, TEXT_FIELDS
 from .gamelist import Gamelist, lock_for, norm_path
 from .scanner import compute_crc, hash_cache, quick_count, scan_system
@@ -377,6 +377,8 @@ def compute_stats(rows: list[dict]) -> dict:
 
 
 def load_system(sid: str, use_cache: bool = True) -> dict:
+    with _ov_lock:  # met aussi à jour la ligne du bandeau latéral (jeux ajoutés depuis)
+        _dirty.add(sid)
     if use_cache and sid in _sys_cache and time.time() - _sys_cache[sid][0] < 1800:
         return _sys_cache[sid][1]
     sysdir = system_dir(sid)
@@ -397,7 +399,7 @@ def load_system(sid: str, use_cache: bool = True) -> dict:
         seen_paths.add(norm_path(r.rel).casefold())
     for el in gl.entries("game"):
         p = norm_path(el.findtext("path") or "")
-        if p and p.casefold() not in seen_paths:
+        if p and p.casefold() not in seen_paths and p.split("/")[0].casefold() not in ADDON_DIRS:
             seen_paths.add(p.casefold())
             rows.append(_make_row(sysdir, None, el, by_name, None, None))
     from . import bezels
@@ -991,3 +993,33 @@ def refresh_media(sid: str, tag: str, sources: list[str], overwrite: bool, clear
             job.step(g["name"] or g["file"])
     flush()
     invalidate(sid, rescan=True)
+
+
+def set_box_mode(sid: str, mode: str) -> dict:
+    """Couverture affichée par Batocera : la boîte 3D (balise <boxart>) passe avant la jaquette 2D.
+    « 2d » retire les balises <boxart> (fichiers conservés) ; « 3d » les remet pour les boîtes présentes."""
+    data = load_system(sid, use_cache=False)
+    rows = [g for g in data["games"] if g["exists"] and g["in_gamelist"]]
+    sysdir = system_dir(sid)
+    changed, missing = 0, 0
+    with lock_for(sysdir):
+        gl = Gamelist(sysdir)
+        for g in rows:
+            el = gl.find(g["rel"])
+            if el is None:
+                continue
+            if mode == "2d":
+                if el.findtext("boxart"):
+                    Gamelist.set_field(el, "boxart", None)
+                    changed += 1
+            else:
+                p = g["media"].get("boxart") or g["linkable"].get("boxart")
+                if not p:
+                    missing += 1
+                elif not el.findtext("boxart"):
+                    Gamelist.set_field(el, "boxart", p)
+                    changed += 1
+        if changed:
+            gl.save()
+    invalidate(sid, rescan=True)
+    return {"changed": changed, "missing": missing}

@@ -14,6 +14,7 @@ ALIASES = {
     "ps1": "psx", "playstation": "psx", "arcade": "mame", "fba": "fbneo", "md": "megadrive",
     "sms": "mastersystem", "gg": "gamegear", "32x": "sega32x", "dc": "dreamcast", "amiga": "amiga500",
     "cpc": "amstradcpc", "zx": "zxspectrum", "spectrum": "zxspectrum", "a2600": "atari2600",
+    "playstation2": "ps2", "playstation3": "ps3", "supernintendo": "snes", "supernes": "snes", "segagenesis": "megadrive",
     "segacd": "megacd", "astrocde": "astrocade", "bbc": "bbcmicro", "o2em": "odyssey2",
 }
 
@@ -56,6 +57,9 @@ SYSTEM_EXT = {
 # Fichiers et dossiers jamais considérés comme des jeux
 IGNORED_FILES = {"gamelist.xml", "gamelist.xml.old", "_info.txt", "desktop.ini", "thumbs.db",
                  "steam.steam"}  # lanceur créé par Batocera, pas un jeu
+# Dossiers de mises à jour / DLC (ex. switch_updates de Batocera) : ce ne sont pas des jeux
+ADDON_DIRS = {"switch_updates", "updates", "update", "dlc", "dlcs"}
+
 MEDIA_DIRS = {"images", "videos", "manuals", "magazines", "maps", "media", "downloaded_images",
               "downloaded_videos", "downloaded_media", "snap", "snaps", "wheel", "box", "boxart",
               "marquees", "screenshots", "titles", "fanart", "covers", "bezels", "mixes", "screenshot",
@@ -69,11 +73,35 @@ def systems() -> dict:
     return {**EXTRA_SYSTEMS, **json.loads((DATA_DIR / "systems.json").read_text(encoding="utf-8"))}
 
 
+def _name_key(text: str) -> str:
+    return re.sub(r"[^a-z0-9]+", "", text.lower())
+
+
+@lru_cache(maxsize=1)
+def _by_name() -> dict:
+    """Noms complets -> système : « PlayStation 2 », « Sony - PlayStation 2 », « Nintendo Game Boy »…"""
+    out: dict[str, str] = {}
+    for sid, d in systems().items():
+        thumbs = (d.get("libretro") or {}).get("thumbs") or ""
+        for n in (d["name"], f"{d.get('manufacturer', '')} {d['name']}", thumbs):
+            k = _name_key(n)
+            if not k:
+                continue
+            if out.setdefault(k, sid) != sid and k == _name_key(d["name"]):
+                out[k] = sid  # le nom exact d'un système prime sur un nom composé
+    return out
+
+
+def system_by_name(name: str) -> str | None:
+    """Identifiant du système portant ce nom complet, ou None."""
+    return _by_name().get(_name_key(name))
+
+
 def system_info(folder: str) -> dict:
     """Informations d'un dossier de ROMs (nom, constructeur, année, ids…)."""
     key = folder.lower()
     data = systems()
-    sid = key if key in data else ALIASES.get(key)
+    sid = key if key in data else ALIASES.get(key) or ALIASES.get(_name_key(key)) or system_by_name(key)
     if sid and sid in data:
         info = dict(data[sid])
         info["id"] = folder

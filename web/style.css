@@ -175,6 +175,9 @@ svg.i { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-widt
 }
 .hero h1 { font: 700 30px/1.15 var(--font-display); letter-spacing: -.02em; margin: 0; }
 .hero .kicker { color: var(--muted); font-size: 13px; font-weight: 550; margin-bottom: 6px; display: flex; gap: 10px; align-items: center; }
+/* Avec un logo, le nom passe en petit sur la première ligne ; sans logo, il reste en grand titre */
+.hero .kname { color: var(--text); font-weight: 650; }
+.hero:has(.sys-logo) h1, .hero:not(:has(.sys-logo)) .kname { display: none; }
 .hero .path { font-family: var(--mono); font-size: 11.5px; color: var(--muted); margin-top: 6px; }
 .hero-actions { display: flex; gap: 8px; flex-wrap: wrap; }
 

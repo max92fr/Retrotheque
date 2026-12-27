@@ -81,14 +81,14 @@ class ScreenScraper(Scraper):
                 "softname": s.get("softname") or "Retrotheque", "output": "json",
                 "ssid": s.get("user"), "sspassword": s.get("password")}
 
-    def _call(self, endpoint: str, params: dict) -> dict:
+    def _call(self, endpoint: str, params: dict, empty_on: tuple = (404,)) -> dict:
         url = API + endpoint + "?" + qs({**self._base(), **params})
         with _sem:
             _limiter.wait()
             try:
                 body, _ = http_get(url, timeout=40)
             except HttpError as e:
-                if e.status == 404:
+                if e.status in empty_on:
                     return {}
                 msg = ERRORS.get(e.status) or e.body.decode("utf-8", "replace")[:160] or str(e)
                 raise ScraperError(f"ScreenScraper : {msg}") from None
@@ -119,13 +119,14 @@ class ScreenScraper(Scraper):
         ss_id = info.get("ss_id")
         rom = ctx["rom"]
         results = []
-        if not ctx.get("query"):
+        # sans empreinte, ScreenScraper exige le système (sinon erreur 400) : on passe à la recherche par nom
+        if not ctx.get("query") and (ss_id or ctx.get("crc")):
             params = {"romtype": "rom", "romnom": rom["file"], "systemeid": ss_id}
             if ctx.get("crc"):
                 params["crc"] = ctx["crc"]
             if rom.get("size"):
                 params["romtaille"] = rom["size"]
-            data = self._call("jeuInfos.php", params)
+            data = self._call("jeuInfos.php", params, empty_on=(400, 404))
             jeu = (data.get("response") or {}).get("jeu")
             if jeu:
                 c = self._candidate(jeu, ctx)
@@ -135,11 +136,26 @@ class ScreenScraper(Scraper):
         if not results:
             q = ctx.get("query") or pretty_name(ctx.get("dat_name") or rom["stem"])
             data = self._call("jeuRecherche.php", {"recherche": q, "systemeid": ss_id})
-            for jeu in ((data.get("response") or {}).get("jeux") or [])[:8]:
-                if jeu and jeu.get("id"):
-                    results.append(self._candidate(jeu, ctx))
+            jeux = [j for j in (data.get("response") or {}).get("jeux") or [] if j and j.get("id")]
+            same = [self._on_system(j, ss_id) for j in jeux]
+            strict = any(same) and not info.get("arcade")  # certains systèmes (arcade) répondent avec les numéros de leurs sous-systèmes
+            for jeu, ok in zip(jeux, same):
+                c = self._candidate(jeu, ctx)
+                if not ss_id:
+                    c.score *= 0.8  # toutes consoles confondues : jamais retenu seul en automatique
+                    c.note = "Dossier non reconnu : recherche sur toutes les consoles"
+                elif strict and not ok:
+                    c.score *= 0.8
+                    c.note = "Autre console"
+                results.append(c)
             results.sort(key=lambda c: c.score, reverse=True)
+            results = results[:8]
         return results
+
+    @staticmethod
+    def _on_system(jeu: dict, ss_id) -> bool:
+        s = jeu.get("systeme") or {}
+        return bool(ss_id) and str(ss_id) in (str(s.get("id", "")), str(s.get("parentid", "")))
 
     def _candidate(self, jeu: dict, ctx: dict) -> Candidate:
         regions = self.cfg.get("regions") or ["fr", "eu", "wor", "us", "jp", "ss"]

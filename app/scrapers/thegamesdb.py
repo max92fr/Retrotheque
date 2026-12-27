@@ -4,6 +4,7 @@ from __future__ import annotations
 import threading
 
 from ..util import HttpError, http_json, pretty_name, qs, similarity
+from ..catalog import system_by_name
 from .base import Candidate, Scraper, ScraperError, ss_date
 
 API = "https://api.thegamesdb.net"
@@ -71,6 +72,9 @@ class TheGamesDB(Scraper):
         for g in games[:20]:
             pname = (plats.get(str(g.get("platform"))) or {}).get("name", "")
             score = similarity(g.get("game_title", ""), q) * 0.85 + similarity(pname, sysname) * 0.15
+            other = None if ctx["system"].get("arcade") else system_by_name(pname)
+            if other and other != ctx["system"].get("catalog_id"):
+                score *= 0.8  # même titre, mais sur une autre console
             c = Candidate("thegamesdb", str(g["id"]), g.get("game_title", ""), score, platform=pname)
             c.fields = {
                 "name": g.get("game_title", ""),
